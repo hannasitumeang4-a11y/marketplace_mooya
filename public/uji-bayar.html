@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uji Alur Bayar (Midtrans Sandbox)</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#222}
+  h1{font-size:20px} h2{font-size:15px;margin:0 0 8px}
+  .box{border:1px solid #ddd;border-radius:10px;padding:14px;margin:12px 0;background:#fafafa}
+  input,textarea{padding:7px;border:1px solid #bbb;border-radius:6px;margin:2px 4px 2px 0}
+  button{padding:8px 14px;border:0;border-radius:6px;background:#8B1A1A;color:#fff;cursor:pointer;margin:2px 4px 2px 0}
+  button.sec{background:#555}
+  pre{background:#111;color:#9f9;padding:12px;border-radius:8px;overflow:auto;max-height:340px;font-size:12px;white-space:pre-wrap}
+  small{color:#666}
+</style>
+</head>
+<body>
+<h1>Uji Alur Bayar &mdash; Keranjang &rarr; Checkout &rarr; Midtrans Sandbox</h1>
+<small>Halaman ini hanya alat uji backend. <b>Hapus file ini sebelum dipublikasikan.</b> Buka lewat http://127.0.0.1:8000/uji-bayar.html</small>
+
+<div class="box"><h2>1. Login pembeli</h2>
+  <input id="email" placeholder="email pembeli" size="28">
+  <input id="password" type="password" placeholder="password">
+  <button onclick="login()">Login</button>
+  <div><small id="status-login">Belum login.</small></div>
+</div>
+
+<div class="box"><h2>2. Keranjang</h2>
+  <input id="produk_id" placeholder="ID produk" size="10">
+  <input id="jumlah" placeholder="jumlah" size="6" value="1">
+  <button onclick="tambah()">Tambah ke keranjang</button>
+  <button class="sec" onclick="lihatKeranjang()">Lihat keranjang</button>
+  <button class="sec" onclick="kosongkan()">Kosongkan</button>
+</div>
+
+<div class="box"><h2>3. Checkout &amp; bayar</h2>
+  <textarea id="alamat" rows="2" cols="48" placeholder="Alamat pengiriman (min. 10 karakter)">Jl. Almamater No. 1, Medan</textarea><br>
+  <button onclick="checkout()">Checkout</button>
+  <button onclick="bayar()">Buka popup bayar</button>
+  <button class="sec" onclick="cekStatus()">Cek status</button>
+  <button class="sec" onclick="batalkan()">Batalkan</button>
+  <button class="sec" onclick="daftarPesanan()">Daftar pesanan</button>
+  <div><small>Order aktif: <b id="order-aktif">-</b></small></div>
+  <small>Kartu uji: 4811 1111 1111 1114, CVV 123, bulan/tahun berlaku bebas (masa depan), OTP 112233.</small>
+</div>
+
+<h2>Hasil</h2>
+<pre id="log">Siap.</pre>
+
+<script>
+var API = '/api', token = null, orderId = null, snapToken = null, snapSiap = false;
+
+function log(judul, data) {
+  var t = '[' + new Date().toLocaleTimeString() + '] ' + judul + '\n' + (typeof data === 'string' ? data : JSON.stringify(data, null, 2));
+  document.getElementById('log').textContent = t + '\n\n' + document.getElementById('log').textContent;
+}
+function v(id) { return document.getElementById(id).value.trim(); }
+
+async function api(metode, url, body) {
+  var opt = { method: metode, headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' } };
+  if (token) opt.headers['Authorization'] = 'Bearer ' + token;
+  if (body) opt.body = JSON.stringify(body);
+  var res = await fetch(API + url, opt);
+  var data = await res.json().catch(function () { return {}; });
+  data._http = res.status;
+  return data;
+}
+
+async function login() {
+  var d = await api('POST', '/login', { email: v('email'), password: v('password') });
+  if (d.token) {
+    token = d.token;
+    document.getElementById('status-login').textContent = 'Login sebagai ' + d.user.name + ' (' + d.user.role + ')';
+  }
+  log('LOGIN', d);
+}
+async function tambah() { log('TAMBAH KERANJANG', await api('POST', '/keranjang', { produk_id: parseInt(v('produk_id')), jumlah: parseInt(v('jumlah')) })); }
+async function lihatKeranjang() { log('KERANJANG', await api('GET', '/keranjang')); }
+async function kosongkan() { log('KOSONGKAN', await api('DELETE', '/keranjang')); }
+
+async function checkout() {
+  var d = await api('POST', '/checkout', { alamat_pengiriman: v('alamat') });
+  if (d.order) { orderId = d.order.order_id; document.getElementById('order-aktif').textContent = orderId; }
+  if (d.snap_token) { snapToken = d.snap_token; await muatSnap(d.client_key, d.snap_js_url); }
+  log('CHECKOUT', d);
+}
+
+function muatSnap(clientKey, url) {
+  return new Promise(function (ok, gagal) {
+    if (window.snap) { snapSiap = true; return ok(); }
+    var s = document.createElement('script');
+    s.src = url;
+    s.setAttribute('data-client-key', clientKey);
+    s.onload = function () { snapSiap = true; ok(); };
+    s.onerror = function () { gagal(new Error('snap.js gagal dimuat (cek koneksi internet / client key)')); };
+    document.head.appendChild(s);
+  });
+}
+
+async function bayar() {
+  if (!orderId) return log('BAYAR', 'Belum ada order. Lakukan checkout dulu.');
+  var d = await api('POST', '/pesanan/' + orderId + '/bayar');
+  if (!d.snap_token) return log('BAYAR', d);
+  await muatSnap(d.client_key, d.snap_js_url);
+  window.snap.pay(d.snap_token, {
+    onSuccess: function (r) { log('POPUP: sukses', r); cekStatus(); },
+    onPending: function (r) { log('POPUP: pending (menunggu pembayaran)', r); },
+    onError: function (r) { log('POPUP: error', r); },
+    onClose: function () { log('POPUP: ditutup', 'Pembeli menutup popup. Pesanan tetap menunggu pembayaran.'); }
+  });
+}
+
+async function cekStatus() {
+  if (!orderId) return log('CEK STATUS', 'Belum ada order.');
+  log('CEK STATUS', await api('POST', '/pesanan/' + orderId + '/cek-status'));
+}
+async function batalkan() {
+  if (!orderId) return log('BATALKAN', 'Belum ada order.');
+  log('BATALKAN', await api('POST', '/pesanan/' + orderId + '/batalkan'));
+}
+async function daftarPesanan() { log('DAFTAR PESANAN', await api('GET', '/pesanan')); }
+</script>
+</body>
+</html>
