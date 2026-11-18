@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Controllers\Api\Mitra;
+
+use App\Http\Controllers\Concerns\MitraSaatIni;
+use App\Http\Controllers\Controller;
+use App\Services\PesananService;
+use Illuminate\Http\Request;
+
+/** Mitra memproses pesanan miliknya: dibayar -> diproses -> dikirim. (Daftar pesanan: Mitra\PesananController milik Holi.) */
+class PesananStatusController extends Controller
+{
+    use MitraSaatIni;
+
+    private const ALUR = [
+        PesananService::DIBAYAR => PesananService::DIPROSES,
+        PesananService::DIPROSES => PesananService::DIKIRIM,
+    ];
+
+    public function ubah(Request $r, int $id)
+    {
+        $d = $r->validate(['status' => 'required|in:diproses,dikirim']);
+        $order = $this->mitra($r)->orders()->findOrFail($id);   // hanya pesanan toko sendiri
+
+        abort_unless(
+            (self::ALUR[$order->status] ?? null) === $d['status'],
+            422,
+            "Status tidak bisa diubah dari {$order->status} ke {$d['status']}."
+        );
+
+        $order->update(['status' => $d['status']]);
+
+        return $order->load('items');
+    }
+}
