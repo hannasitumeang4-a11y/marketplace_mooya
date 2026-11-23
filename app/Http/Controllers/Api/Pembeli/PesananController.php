@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Services\MidtransService;
 use App\Services\PesananService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 /** Riwayat & status pesanan milik pembeli yang login (pesanan orang lain = 404). */
 class PesananController extends Controller
@@ -43,12 +44,54 @@ class PesananController extends Controller
         ]);
     }
 
-    /** Tombol "Bayar": memakai ulang Snap token yang ada, atau membuat baru bila belum ada. */
+    /** Tombol "Bayar": memakai ulang Snap token yang ada, atau simulasi pembayaran jika Midtrans belum aktif. */
     public function bayar(Request $r, string $orderId, PesananService $svc, MidtransService $midtrans)
     {
         $svc->kedaluwarsakan();
         $order = $this->milik($r, $orderId);
         abort_if($order->status !== PesananService::MENUNGGU, 422, 'Pesanan ini tidak sedang menunggu pembayaran (status: ' . $order->status . ').');
+
+        $serverKey = config('midtrans.server_key');
+        $clientKey = config('midtrans.client_key');
+
+        // Jika Midtrans belum dikonfigurasi di .env, jalankan simulasi pembayaran otomatis
+        if (empty($serverKey) || empty($clientKey)) {
+            $statusEnum = 'berhasil';
+            $colInfo = DB::selectOne("SHOW COLUMNS FROM pembayarans WHERE Field = 'status'");
+            if ($colInfo && isset($colInfo->Type) && preg_match("/^enum\((.*)\)$/i", $colInfo->Type, $matches)) {
+                $allowed = array_map(fn ($v) => trim($v, " '\""), explode(',', $matches[1]));
+                foreach (['berhasil', 'settlement', 'lunas', 'paid', 'sukses', 'capture'] as $candidate) {
+                    if (in_array($candidate, $allowed, true)) {
+                        $statusEnum = $candidate;
+                        break;
+                    }
+                }
+            }
+
+            DB::transaction(function () use ($order, $statusEnum) {
+                $order->update([
+                    'status' => PesananService::DIBAYAR,
+                    'dibayar_at' => now(),
+                ]);
+
+                $order->pembayarans()->updateOrCreate(
+                    ['order_id' => $order->id],
+                    [
+                        'transaction_id' => 'SIM-' . $order->order_id,
+                        'metode' => 'simulasi_lokal',
+                        'status' => $statusEnum,
+                        'waktu_bayar' => now(),
+                    ]
+                );
+            });
+
+            return response()->json([
+                'simulated' => true,
+                'message' => 'Pembayaran simulasi berhasil! Pesanan sudah dibayar.',
+                'order_id' => $order->order_id,
+                'status' => $order->fresh()->status,
+            ]);
+        }
 
         $bayar = $order->pembayarans()->latest('id')->first();
         if (! $bayar || ! $bayar->snap_token) {
@@ -56,7 +99,7 @@ class PesananController extends Controller
                 $bayar = $svc->simpanToken($order, $midtrans->buatSnapToken($order)['token']);
             } catch (\Throwable $e) {
                 report($e);
-                return response()->json(['message' => 'Token pembayaran gagal dibuat. Coba lagi sebentar lagi.'], 502);
+                return response()->json(['message' => 'Token pembayaran gagal dibuat. Periksa MIDTRANS_SERVER_KEY di .env.'], 502);
             }
         }
 
@@ -65,7 +108,7 @@ class PesananController extends Controller
             'total' => $order->total,
             'expired_at' => $order->expired_at,
             'snap_token' => $bayar->snap_token,
-            'client_key' => config('midtrans.client_key'),
+            'client_key' => $clientKey,
             'snap_js_url' => config('midtrans.snap_js'),
         ];
     }
@@ -74,6 +117,15 @@ class PesananController extends Controller
     public function cekStatus(Request $r, string $orderId, PesananService $svc)
     {
         $order = $this->milik($r, $orderId);
+
+        if (empty(config('midtrans.server_key'))) {
+            return [
+                'order_id' => $order->order_id,
+                'status' => $order->status,
+                'dibayar_at' => $order->dibayar_at,
+                'pembayaran' => $order->pembayarans()->latest('id')->first()?->only(['metode', 'status', 'waktu_bayar']),
+            ];
+        }
 
         try {
             $order = $svc->sinkronStatus($order);
