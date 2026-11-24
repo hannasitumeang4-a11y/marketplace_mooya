@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -9,9 +8,9 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-// Halaman utama
+// Halaman utama Marketplace
 Route::get('/', function () {
-    return view('welcome');
+    return view('pembeli.katalog');
 })->name('home');
 
 // Halaman katalog produk
@@ -31,7 +30,7 @@ Route::get('/akses', function () {
     return view('pembeli.akses');
 })->name('pembeli.akses');
 
-// Halaman keranjang belanja
+// Halaman keranjang
 Route::get('/keranjang', function () {
     return view('pembeli.keranjang');
 })->name('pembeli.keranjang');
