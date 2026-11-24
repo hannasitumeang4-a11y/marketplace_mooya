@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,20 +8,21 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --green: #A71930;
-            --green-dark: #741326;
-            --green-light: #FCEBED;
-            --cream: #FFF5F5;
-            --white: #ffffff;
-            --text: #332429;
-            --muted: #88777D;
-            --border: #F0E2E5;
-            --orange: #C62828;
-            --shadow: 0 12px 35px rgba(100, 20, 40, .08);
+            --navy: #172C45;
+            --navy-dark: #102237;
+            --green: #72977A;
+            --green-dark: #527B5A;
+            --green-light: #E4EDE4;
+            --cream: #F8F6F1;
+            --white: #FFFFFF;
+            --text: #172C45;
+            --muted: #687486;
+            --border: #ECEAE4;
+            --shadow: 0 12px 35px #172c4510;
         }
 
         * {
@@ -31,9 +31,13 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'DM Sans', sans-serif;
-            background: #fff;
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
             color: var(--text);
             line-height: 1.6;
         }
@@ -42,251 +46,191 @@
             font: inherit;
         }
 
-        button, a {
-            -webkit-tap-highlight-color: transparent;
-        }
-
         a {
             color: inherit;
             text-decoration: none;
         }
 
-        .container {
-            width: min(1180px, calc(100% - 40px));
-            margin: auto;
-        }
-
-        /* HEADER */
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(255,255,255,.94);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border);
-        }
-
+        /* NAVBAR */
         .navbar {
-            min-height: 78px;
+            height: 82px;
+            padding: 0 8%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 25px;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px #172c450b;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 25px;
+        .logo {
+            font-size: 27px;
             font-weight: 800;
-            letter-spacing: -1.2px;
-            color: var(--green);
+            letter-spacing: 2px;
         }
 
-        .brand-mark {
-            width: 39px;
-            height: 39px;
-            display: grid;
-            place-items: center;
-            border-radius: 13px;
-            color: white;
-            background: var(--green);
-            font-size: 20px;
+        .logo span {
+            color: var(--green);
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 30px;
-            color: #647168;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .nav-links a {
-            transition: color .2s ease;
+            gap: 24px;
+            font-size: 13px;
+            font-weight: 500;
         }
 
         .nav-links a:hover,
         .nav-links a.active {
             color: var(--green);
+            font-weight: 600;
         }
 
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .nav-button {
+        .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 10px 17px;
-            border: 1px solid var(--border);
-            border-radius: 30px;
-            background: white;
-            color: var(--green);
+            padding: 12px 22px;
+            border-radius: 9px;
+            background: var(--navy);
+            color: white;
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 600;
+            transition: .3s;
+            border: none;
             cursor: pointer;
-            transition: .25s ease;
         }
 
-        .nav-button:hover {
-            border-color: var(--green);
+        .btn:hover {
+            background: var(--green);
             transform: translateY(-2px);
         }
 
-        .nav-button.primary {
-            color: white;
-            background: var(--green);
-            border-color: var(--green);
+        .btn-outline {
+            background: transparent;
+            color: var(--navy);
+            border: 1px solid var(--navy);
         }
 
-        .nav-button.primary:hover {
-            background: var(--green-dark);
+        .btn-outline:hover {
+            background: var(--navy);
+            color: white;
         }
 
         /* HERO */
         .hero {
-            position: relative;
-            overflow: hidden;
-            padding: 66px 0;
-            background:
-                radial-gradient(circle at 85% 15%, rgba(232, 194, 137, .30), transparent 28%),
-                linear-gradient(115deg, #FCEBED 0%, #FFF8F8 55%, #FBEAEC 100%);
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            width: 330px;
-            height: 330px;
-            border: 1px solid rgba(167,25,48,.10);
-            border-radius: 50%;
-            right: -100px;
-            top: -130px;
-        }
-
-        .hero::after {
-            content: "";
-            position: absolute;
-            width: 210px;
-            height: 210px;
-            border: 1px solid rgba(167,25,48,.10);
-            border-radius: 50%;
-            right: 70px;
-            bottom: -150px;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 720px;
-            animation: rise .7s ease both;
-        }
-
-        .eyebrow {
-            display: inline-flex;
+            padding: 70px 8% 55px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
             align-items: center;
-            gap: 8px;
-            padding: 7px 13px;
+            gap: 45px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--green-light);
+            color: var(--green-dark);
+            padding: 9px 16px;
             border-radius: 30px;
-            background: rgba(167,25,48,.09);
-            color: var(--green);
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: .8px;
-            text-transform: uppercase;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 20px;
         }
 
         .hero h1 {
-            max-width: 680px;
-            margin: 19px 0 14px;
-            font-family: 'Playfair Display', serif;
-            color: var(--green-dark);
-            font-size: clamp(36px, 5vw, 57px);
-            line-height: 1.13;
-            letter-spacing: -1.5px;
+            font-size: clamp(34px, 4.5vw, 52px);
+            line-height: 1.2;
+            margin-bottom: 18px;
+            font-weight: 800;
         }
 
         .hero h1 span {
-            color: #A71930;
+            color: var(--green);
         }
 
         .hero p {
-            max-width: 540px;
-            color: #68766c;
-            font-size: 15px;
-            line-height: 1.8;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.95;
+            max-width: 520px;
+            margin-bottom: 26px;
         }
 
-        .hero-actions {
+        .hero-buttons {
             display: flex;
+            gap: 13px;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 27px;
         }
 
-        .hero-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 13px 21px;
-            border-radius: 30px;
-            background: var(--green);
-            color: white;
-            font-size: 13px;
-            font-weight: 700;
-            transition: .25s ease;
+        .hero-image {
+            min-height: 310px;
+            border-radius: 22px;
+            background:
+                linear-gradient(140deg, #172C4555, #72977A33),
+                url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000')
+                center/cover;
+            position: relative;
         }
 
-        .hero-button:hover {
-            background: var(--green-dark);
-            transform: translateY(-3px);
-            box-shadow: 0 9px 20px rgba(167,25,48,.18);
-        }
-
-        .hero-button.secondary {
-            color: var(--green);
+        .floating {
+            position: absolute;
+            bottom: 20px;
+            left: -20px;
             background: white;
-            border: 1px solid #F0CDD4;
+            border-radius: 13px;
+            padding: 15px 20px;
+            box-shadow: 0 8px 30px #172c451c;
+            font-size: 12px;
+        }
+
+        .floating strong {
+            display: block;
+            font-size: 15px;
+            color: var(--green);
         }
 
         /* BENEFITS */
+        .benefits-wrap {
+            background: white;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 28px 8%;
+        }
+
         .benefits {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            padding: 25px 0;
-            border-bottom: 1px solid var(--border);
+            gap: 20px;
         }
 
         .benefit {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 12px;
-            color: var(--green);
+            gap: 14px;
+            background: var(--cream);
+            padding: 16px 20px;
+            border-radius: 14px;
         }
 
         .benefit-icon {
-            width: 39px;
-            height: 39px;
+            width: 44px;
+            height: 44px;
             display: grid;
             place-items: center;
             border-radius: 12px;
             background: var(--green-light);
-            font-size: 18px;
+            font-size: 20px;
+            flex-shrink: 0;
         }
 
         .benefit strong {
             display: block;
             font-size: 13px;
+            color: var(--navy);
         }
 
         .benefit small {
@@ -297,7 +241,7 @@
 
         /* CATALOG */
         .catalog-section {
-            padding: 65px 0 80px;
+            padding: 65px 8% 85px;
         }
 
         .section-heading {
@@ -305,22 +249,13 @@
             justify-content: space-between;
             align-items: end;
             gap: 20px;
-            margin-bottom: 27px;
-        }
-
-        .section-kicker {
-            color: #A71930;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
+            margin-bottom: 28px;
         }
 
         .section-heading h2 {
-            margin-top: 5px;
-            font-family: 'Playfair Display', serif;
-            color: var(--green-dark);
-            font-size: 34px;
+            font-size: 30px;
+            font-weight: 800;
+            margin-top: 4px;
         }
 
         .section-heading p {
@@ -328,20 +263,20 @@
             font-size: 13px;
         }
 
-        /* SEARCH AND FILTER */
+        /* FILTER PANEL */
         .filter-panel {
-            padding: 19px;
-            margin-bottom: 28px;
+            padding: 22px;
+            margin-bottom: 26px;
             border: 1px solid var(--border);
-            border-radius: 17px;
-            background: #fff;
-            box-shadow: 0 7px 25px rgba(100,20,40,.04);
+            border-radius: 18px;
+            background: white;
+            box-shadow: var(--shadow);
         }
 
         .filter-top {
             display: grid;
             grid-template-columns: 1fr 220px;
-            gap: 13px;
+            gap: 14px;
         }
 
         .search-box {
@@ -353,8 +288,8 @@
             top: 50%;
             left: 16px;
             transform: translateY(-50%);
-            color: #839087;
-            font-size: 17px;
+            color: var(--muted);
+            font-size: 16px;
         }
 
         .search-box input,
@@ -362,34 +297,35 @@
             width: 100%;
             height: 48px;
             border: 1px solid var(--border);
-            border-radius: 11px;
+            border-radius: 10px;
             outline: none;
-            background: #FFFAFA;
-            color: var(--text);
+            background: var(--cream);
+            color: var(--navy);
             font-size: 13px;
             transition: .2s ease;
         }
 
         .search-box input {
-            padding: 0 15px 0 45px;
+            padding: 0 16px 0 44px;
         }
 
         .sort-select {
-            padding: 0 13px;
+            padding: 0 14px;
             cursor: pointer;
         }
 
         .search-box input:focus,
         .sort-select:focus {
             border-color: var(--green);
-            box-shadow: 0 0 0 3px rgba(167,25,48,.08);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(114, 151, 122, .15);
         }
 
         .category-title {
-            margin: 19px 0 10px;
-            color: #78847c;
+            margin: 18px 0 10px;
+            color: var(--muted);
             font-size: 11px;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: .8px;
             text-transform: uppercase;
         }
@@ -401,26 +337,27 @@
         }
 
         .category-chip {
-            padding: 8px 14px;
+            padding: 8px 16px;
             border: 1px solid var(--border);
             border-radius: 30px;
-            background: white;
-            color: #69766d;
+            background: var(--cream);
+            color: var(--navy);
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
             cursor: pointer;
             transition: .2s ease;
         }
 
         .category-chip:hover {
             border-color: var(--green);
-            color: var(--green);
+            color: var(--green-dark);
         }
 
         .category-chip.active {
-            border-color: var(--green);
-            background: var(--green);
+            border-color: var(--navy);
+            background: var(--navy);
             color: white;
+            font-weight: 600;
         }
 
         .result-info {
@@ -428,13 +365,13 @@
             align-items: center;
             justify-content: space-between;
             gap: 15px;
-            margin: 0 0 17px;
+            margin: 0 0 18px;
             color: var(--muted);
             font-size: 12px;
         }
 
         .result-info strong {
-            color: var(--green);
+            color: var(--green-dark);
         }
 
         /* PRODUCT GRID */
@@ -447,16 +384,14 @@
         .product-card {
             min-width: 0;
             overflow: hidden;
-            border: 1px solid #edf0eb;
-            border-radius: 16px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
             background: white;
-            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
-            animation: rise .5s ease both;
+            transition: transform .3s ease, box-shadow .3s ease;
         }
 
         .product-card:hover {
-            transform: translateY(-7px);
-            border-color: #EFCBD2;
+            transform: translateY(-5px);
             box-shadow: var(--shadow);
         }
 
@@ -466,75 +401,76 @@
             place-items: center;
             height: 205px;
             overflow: hidden;
-            background: #FFF5F5;
+            background: #EFECE6;
         }
 
         .product-image {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform .5s ease;
+            transition: transform .45s ease;
         }
 
         .product-card:hover .product-image {
-            transform: scale(1.07);
+            transform: scale(1.06);
         }
 
         .image-placeholder {
             display: grid;
             place-items: center;
-            gap: 7px;
-            color: #a1aca1;
+            gap: 6px;
+            color: var(--muted);
             font-size: 12px;
             text-align: center;
         }
 
         .image-placeholder span {
-            font-size: 36px;
+            font-size: 34px;
         }
 
         .stock-label {
             position: absolute;
             top: 12px;
             left: 12px;
-            padding: 5px 9px;
+            padding: 5px 11px;
             border-radius: 20px;
-            background: rgba(255,255,255,.93);
-            color: var(--green);
+            background: rgba(255, 255, 255, .94);
+            color: var(--green-dark);
             font-size: 10px;
-            font-weight: 800;
+            font-weight: 700;
         }
 
         .stock-label.empty {
-            color: #b64b42;
+            color: #991B1B;
+            background: #FEE2E2;
         }
 
         .product-info {
-            padding: 16px;
+            padding: 18px;
         }
 
         .product-category {
             margin-bottom: 6px;
-            color: #A71930;
+            color: var(--green-dark);
             font-size: 10px;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: .7px;
             text-transform: uppercase;
         }
 
         .product-name {
-            min-height: 46px;
-            margin-bottom: 7px;
-            color: var(--green-dark);
+            min-height: 44px;
+            margin-bottom: 6px;
+            color: var(--navy);
             font-size: 15px;
             font-weight: 700;
-            line-height: 1.5;
+            line-height: 1.45;
         }
 
         .product-partner {
             overflow: hidden;
-            margin-bottom: 13px;
-            color: #8a958d;
+            margin-bottom: 12px;
+            color: var(--muted);
             font-size: 11px;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -542,70 +478,63 @@
 
         .product-price {
             margin-bottom: 14px;
-            color: var(--green);
-            font-size: 19px;
+            color: var(--navy);
+            font-size: 18px;
             font-weight: 800;
-            letter-spacing: -.4px;
-        }
-
-        .product-price small {
-            color: #929c94;
-            font-size: 10px;
-            font-weight: 500;
         }
 
         .product-actions {
             display: grid;
-            grid-template-columns: 1fr 43px;
+            grid-template-columns: 1fr 44px;
             gap: 8px;
         }
 
         .detail-button,
         .cart-button {
-            min-height: 39px;
+            min-height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
             border: 0;
             border-radius: 9px;
             cursor: pointer;
-            font-size: 11px;
-            font-weight: 700;
-            transition: .2s ease;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .25s ease;
         }
 
         .detail-button {
             background: var(--green-light);
-            color: var(--green);
+            color: var(--green-dark);
         }
 
         .detail-button:hover {
-            background: #F8DDE2;
+            background: var(--green);
+            color: white;
         }
 
         .cart-button {
-            background: var(--green);
+            background: var(--navy);
             color: white;
-            font-size: 17px;
+            font-size: 16px;
         }
 
         .cart-button:hover {
-            background: var(--green-dark);
-            transform: translateY(-2px);
+            background: var(--green);
         }
 
         .cart-button:disabled {
-            background: #c4ccc5;
+            background: #CBD2D9;
             cursor: not-allowed;
-            transform: none;
         }
 
-        /* EMPTY / LOADING / ERROR */
+        /* STATE MESSAGE */
         .state-message {
             grid-column: 1 / -1;
             padding: 55px 20px;
-            border: 1px dashed #dce5dc;
-            border-radius: 15px;
+            border: 1px dashed #D3D7D0;
+            border-radius: 16px;
+            background: white;
             color: var(--muted);
             text-align: center;
         }
@@ -613,23 +542,25 @@
         .state-message .state-icon {
             display: block;
             margin-bottom: 10px;
-            font-size: 35px;
+            font-size: 34px;
         }
 
         .state-message strong {
             display: block;
             margin-bottom: 5px;
-            color: var(--green-dark);
+            color: var(--navy);
             font-size: 16px;
         }
 
         .retry-button {
             margin-top: 15px;
-            padding: 9px 17px;
+            padding: 10px 20px;
             border: 0;
-            border-radius: 25px;
-            background: var(--green);
+            border-radius: 9px;
+            background: var(--navy);
             color: white;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
         }
 
@@ -644,23 +575,23 @@
         }
 
         .page-button {
-            min-width: 37px;
-            height: 37px;
-            padding: 0 11px;
+            min-width: 38px;
+            height: 38px;
+            padding: 0 12px;
             border: 1px solid var(--border);
             border-radius: 9px;
             background: white;
-            color: #68756c;
+            color: var(--navy);
             cursor: pointer;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 600;
             transition: .2s ease;
         }
 
         .page-button:hover,
         .page-button.active {
-            border-color: var(--green);
-            background: var(--green);
+            border-color: var(--navy);
+            background: var(--navy);
             color: white;
         }
 
@@ -670,39 +601,23 @@
         }
 
         /* FOOTER */
-        .footer {
-            padding: 35px 0;
-            background: var(--green-dark);
+        footer {
+            background: var(--navy-dark);
             color: white;
-        }
-
-        .footer-content {
+            padding: 40px 8%;
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            gap: 20px;
-        }
-
-        .footer-brand {
-            font-size: 22px;
-            font-weight: 800;
-        }
-
-        .footer p {
-            margin-top: 5px;
-            color: rgba(255,255,255,.65);
-            font-size: 12px;
-        }
-
-        .footer-links {
-            display: flex;
+            gap: 25px;
             flex-wrap: wrap;
-            gap: 20px;
-            color: rgba(255,255,255,.8);
-            font-size: 12px;
         }
 
-        /* NOTIFICATION */
+        footer p {
+            color: #B6C0CA;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        /* TOAST */
         .toast {
             position: fixed;
             right: 22px;
@@ -711,9 +626,9 @@
             max-width: min(360px, calc(100% - 44px));
             padding: 14px 18px;
             border-radius: 12px;
-            background: var(--green-dark);
+            background: var(--navy);
             color: white;
-            box-shadow: var(--shadow);
+            box-shadow: 0 12px 30px #172c4530;
             font-size: 13px;
             opacity: 0;
             pointer-events: none;
@@ -726,157 +641,68 @@
             transform: translateY(0);
         }
 
-        /* ANIMATION */
-        @keyframes rise {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* RESPONSIVE */
         @media (max-width: 950px) {
             .product-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
-
-            .nav-links {
-                gap: 17px;
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 55px 6%;
+            }
+            .floating {
+                left: 12px;
             }
         }
 
-        @media (max-width: 700px) {
+        @media (max-width: 750px) {
             .navbar {
-                min-height: 68px;
-                flex-wrap: wrap;
-                padding: 12px 0;
+                padding: 0 5%;
             }
-
             .nav-links {
-                order: 3;
-                width: 100%;
-                justify-content: center;
-                padding-top: 7px;
-                border-top: 1px solid var(--border);
+                gap: 12px;
             }
-
-            .brand {
-                font-size: 22px;
+            .nav-links .optional {
+                display: none;
             }
-
-            .nav-button {
-                padding: 9px 12px;
-                font-size: 11px;
-            }
-
-            .hero {
-                padding: 48px 0;
-            }
-
-            .hero h1 {
-                font-size: 39px;
-            }
-
             .benefits {
-                gap: 10px;
+                grid-template-columns: 1fr;
             }
-
-            .benefit {
-                justify-content: flex-start;
-                gap: 7px;
-            }
-
-            .benefit-icon {
-                width: 32px;
-                height: 32px;
-                font-size: 14px;
-            }
-
-            .benefit strong {
-                font-size: 10px;
-            }
-
-            .benefit small {
-                font-size: 9px;
-            }
-
             .catalog-section {
-                padding: 45px 0 60px;
+                padding: 50px 6% 70px;
             }
-
             .section-heading {
                 align-items: flex-start;
                 flex-direction: column;
-                gap: 5px;
+                gap: 6px;
             }
-
-            .section-heading h2 {
-                font-size: 29px;
-            }
-
             .filter-top {
                 grid-template-columns: 1fr;
             }
-
             .product-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 13px;
+                gap: 14px;
             }
+        }
 
+        @media (max-width: 480px) {
+            .navbar {
+                height: 70px;
+            }
+            .logo {
+                font-size: 22px;
+            }
+            .nav-links {
+                font-size: 11px;
+            }
+            .btn {
+                padding: 10px 14px;
+                font-size: 12px;
+            }
             .product-image-wrap {
-                height: 155px;
+                height: 150px;
             }
-
             .product-info {
                 padding: 12px;
-            }
-
-            .product-name {
-                min-height: 44px;
-                font-size: 13px;
-            }
-
-            .product-price {
-                font-size: 16px;
-            }
-
-            .footer-content {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-        }
-
-        @media (max-width: 390px) {
-            .container {
-                width: min(100% - 26px, 1180px);
-            }
-
-            .product-grid {
-                gap: 9px;
-            }
-
-            .product-image-wrap {
-                height: 135px;
-            }
-
-            .product-info {
-                padding: 10px;
-            }
-
-            .product-actions {
-                grid-template-columns: 1fr 37px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                scroll-behavior: auto !important;
-                animation-duration: .01ms !important;
-                transition-duration: .01ms !important;
             }
         }
     </style>
@@ -884,88 +710,97 @@
 
 <body>
 
-    <!-- HEADER -->
-    <header class="topbar">
-        <div class="container navbar">
-            <a href="/katalog" class="brand">
-                <span class="brand-mark">M</span>
-                <span>mooya.</span>
-            </a>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="/" class="logo">MOO<span>YA.</span></a>
 
-            <nav class="nav-links">
-                <a href="/katalog" class="active">Beranda</a>
-                <a href="#katalog">Produk</a>
-                <a href="/akses">Akun Saya</a>
-            </nav>
+        <div class="nav-links">
+            <a href="/">Beranda</a>
+            <a href="/#tentang" class="optional">Tentang</a>
+            <a href="/katalog" class="active">Produk</a>
 
-            <div class="nav-actions">
-                <a href="/akses" class="nav-button">Masuk</a>
-                <a href="/keranjang" class="nav-button primary">🛒 Keranjang</a>
+            @auth
+                <a href="/keranjang" class="btn btn-outline">🛒 Keranjang</a>
+                <a href="{{ route('dashboard.redirect') }}" class="btn">Akun ({{ auth()->user()->name }})</a>
+                <form action="{{ route('logout') }}" method="POST" style="display:inline" onsubmit="sessionStorage.removeItem('mooya_token')">
+                    @csrf
+                    <button type="submit" class="btn btn-outline" style="padding:11px 16px">Logout</button>
+                </form>
+            @else
+                <a href="/keranjang" class="btn btn-outline">🛒 Keranjang</a>
+                <a href="/akses" class="btn">Masuk / Daftar</a>
+            @endauth
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div>
+            <span class="tag">✦ Temukan Produk Pilihanmu</span>
+
+            <h1>
+                Belanja Produk Lokal,<br>
+                Lebih <span>Dekat.</span>
+            </h1>
+
+            <p>
+                Temukan berbagai produk pilihan dari mitra Mooya.
+                Jelajahi produk, kenali penjualnya, dan temukan
+                kebutuhan favoritmu dalam satu tempat.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#katalog" class="btn">Jelajahi Produk →</a>
+                @auth
+                    <a href="/keranjang" class="btn btn-outline">Lihat Keranjang</a>
+                @else
+                    <a href="/akses" class="btn btn-outline">Masuk / Daftar</a>
+                @endauth
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="floating">
+                <strong>Katalog Lokal</strong>
+                Produk terbaik langsung dari mitra usaha Mooya.
             </div>
         </div>
     </header>
 
-    <!-- HERO -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <span class="eyebrow">✦ Temukan produk pilihanmu</span>
+    <!-- BENEFITS -->
+    <section class="benefits-wrap">
+        <div class="benefits">
+            <div class="benefit">
+                <span class="benefit-icon">🛍️</span>
+                <div>
+                    <strong>Produk Pilihan</strong>
+                    <small>Beragam produk mitra lokal</small>
+                </div>
+            </div>
 
-                <h1>
-                    Belanja produk lokal,
-                    <span>lebih dekat.</span>
-                </h1>
+            <div class="benefit">
+                <span class="benefit-icon">🤝</span>
+                <div>
+                    <strong>Dukung Mitra Lokal</strong>
+                    <small>Belanja langsung dari para mitra</small>
+                </div>
+            </div>
 
-                <p>
-                    Temukan berbagai produk pilihan dari mitra Mooya.
-                    Jelajahi produk, kenali penjualnya, dan temukan
-                    kebutuhan favoritmu dalam satu tempat.
-                </p>
-
-                <div class="hero-actions">
-                    <a href="#katalog" class="hero-button">
-                        Jelajahi Produk <span>→</span>
-                    </a>
-                    <a href="/akses" class="hero-button secondary">
-                        Masuk / Daftar
-                    </a>
+            <div class="benefit">
+                <span class="benefit-icon">🔒</span>
+                <div>
+                    <strong>Transaksi Terintegrasi</strong>
+                    <small>Proses aman melalui sistem Mooya</small>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- BENEFITS -->
-    <section class="container benefits">
-        <div class="benefit">
-            <span class="benefit-icon">🛍️</span>
-            <div>
-                <strong>Produk Pilihan</strong>
-                <small>Beragam produk mitra</small>
-            </div>
-        </div>
-
-        <div class="benefit">
-            <span class="benefit-icon">🤝</span>
-            <div>
-                <strong>Dukung Mitra Lokal</strong>
-                <small>Belanja dari para mitra</small>
-            </div>
-        </div>
-
-        <div class="benefit">
-            <span class="benefit-icon">🔒</span>
-            <div>
-                <strong>Transaksi Terintegrasi</strong>
-                <small>Proses melalui sistem Mooya</small>
-            </div>
-        </div>
-    </section>
-
     <!-- CATALOG -->
-    <main class="container catalog-section" id="katalog">
+    <main class="catalog-section" id="katalog">
         <div class="section-heading">
             <div>
-                <span class="section-kicker">Koleksi Mooya</span>
+                <span class="tag" style="margin-bottom:10px;">KOLEKSI MOOYA</span>
                 <h2>Jelajahi Produk</h2>
             </div>
             <p>Temukan produk yang sesuai dengan kebutuhanmu.</p>
@@ -974,7 +809,7 @@
         <section class="filter-panel">
             <div class="filter-top">
                 <div class="search-box">
-                    <span>⌕</span>
+                    <span>🔍</span>
                     <input
                         type="search"
                         id="searchInput"
@@ -1017,24 +852,37 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container footer-content">
-            <div>
-                <div class="footer-brand">mooya.</div>
-                <p>Temukan produk pilihan dari mitra Mooya.</p>
-            </div>
+    <footer>
+        <div>
+            <div class="logo">MOO<span>YA.</span></div>
+            <p>Marketplace lokal untuk semua.</p>
+        </div>
 
-            <div class="footer-links">
-                <a href="/katalog">Beranda</a>
-                <a href="/akses">Akun Pembeli</a>
-                <a href="/akses">Masuk / Daftar</a>
-            </div>
+        <div>
+            <strong>Jelajahi</strong>
+            <p><a href="/">Beranda</a></p>
+            <p><a href="/katalog">Katalog Produk</a></p>
+            @auth
+                <p><a href="{{ route('dashboard.redirect') }}">Dashboard Akun</a></p>
+            @else
+                <p><a href="/akses">Masuk / Daftar</a></p>
+            @endauth
+        </div>
+
+        <div>
+            <strong>Mooya Marketplace</strong>
+            <p>© 2026 Mooya. All rights reserved.</p>
         </div>
     </footer>
 
     <div class="toast" id="toast"></div>
 
     <script>
+        const SESSION_TOKEN = @json(session('mooya_token'));
+        if (SESSION_TOKEN) {
+            sessionStorage.setItem('mooya_token', SESSION_TOKEN);
+        }
+
         const API_URL = '/api';
         const ITEMS_PER_PAGE = 12;
 
@@ -1067,7 +915,6 @@
 
         function formatRupiah(value) {
             const number = Number(value || 0);
-
             return new Intl.NumberFormat('id-ID', {
                 style: 'currency',
                 currency: 'IDR',
@@ -1076,18 +923,9 @@
         }
 
         function getItems(response) {
-            if (Array.isArray(response)) {
-                return response;
-            }
-
-            if (Array.isArray(response?.data)) {
-                return response.data;
-            }
-
-            if (Array.isArray(response?.data?.data)) {
-                return response.data.data;
-            }
-
+            if (Array.isArray(response)) return response;
+            if (Array.isArray(response?.data)) return response.data;
+            if (Array.isArray(response?.data?.data)) return response.data.data;
             return [];
         }
 
@@ -1107,9 +945,7 @@
                 visited.add(url);
 
                 const response = await fetch(url, {
-                    headers: {
-                        'Accept': 'application/json'
-                    }
+                    headers: { 'Accept': 'application/json' }
                 });
 
                 if (!response.ok) {
@@ -1118,7 +954,6 @@
 
                 const result = await response.json();
                 collected.push(...getItems(result));
-
                 url = getNextPage(result);
             }
 
@@ -1127,9 +962,7 @@
 
         async function fetchCategories() {
             const response = await fetch(`${API_URL}/kategori`, {
-                headers: {
-                    'Accept': 'application/json'
-                }
+                headers: { 'Accept': 'application/json' }
             });
 
             if (!response.ok) {
@@ -1145,30 +978,31 @@
             toast.classList.add('show');
 
             clearTimeout(toastTimer);
-
             toastTimer = setTimeout(() => {
                 toast.classList.remove('show');
             }, 3000);
         }
 
         function getCategoryName(product) {
-            return product.kategori?.nama
-                || product.kategori_nama
-                || 'Produk';
+            return product.kategori?.nama || product.kategori_nama || 'Produk';
         }
 
         function getCategoryId(product) {
-            return String(
-                product.kategori?.id
-                ?? product.kategori_id
-                ?? ''
-            );
+            return String(product.kategori?.id ?? product.kategori_id ?? '');
         }
 
         function getPartnerName(product) {
-            return product.mitra?.nama_usaha
-                || product.mitra?.name
-                || 'Mitra Mooya';
+            return product.mitra?.nama_usaha || product.mitra?.name || 'Mitra Mooya';
+        }
+
+        function getProductImage(product) {
+            if (product.foto_utama_url) return product.foto_utama_url;
+            if (Array.isArray(product.fotos) && product.fotos.length > 0) {
+                const utama = product.fotos.find(f => f.is_utama) || product.fotos[0];
+                if (utama?.url) return utama.url;
+                if (utama?.path) return `/storage/${utama.path}`;
+            }
+            return null;
         }
 
         function renderCategories() {
@@ -1183,7 +1017,6 @@
 
             allCategories.forEach(category => {
                 const id = String(category.id);
-
                 buttons.push(`
                     <button
                         class="category-chip ${selectedCategory === id ? 'active' : ''}"
@@ -1214,279 +1047,172 @@
                 const partnerName = String(getPartnerName(product)).toLowerCase();
                 const categoryName = String(getCategoryName(product)).toLowerCase();
 
-                const matchesKeyword =
-                    productName.includes(keyword)
+                const matchKeyword = !keyword
+                    || productName.includes(keyword)
                     || partnerName.includes(keyword)
                     || categoryName.includes(keyword);
 
-                const matchesCategory =
-                    selectedCategory === 'all'
+                const matchCategory = selectedCategory === 'all'
                     || getCategoryId(product) === selectedCategory;
 
-                return matchesKeyword && matchesCategory;
+                return matchKeyword && matchCategory;
             });
 
-            const sortValue = sortSelect.value;
-
+            const sortBy = sortSelect.value;
             filteredProducts.sort((a, b) => {
-                const priceA = Number(a.harga || 0);
-                const priceB = Number(b.harga || 0);
-                const nameA = String(a.nama || '').toLowerCase();
-                const nameB = String(b.nama || '').toLowerCase();
-
-                if (sortValue === 'price_asc') return priceA - priceB;
-                if (sortValue === 'price_desc') return priceB - priceA;
-                if (sortValue === 'name_asc') return nameA.localeCompare(nameB);
-                if (sortValue === 'name_desc') return nameB.localeCompare(nameA);
-
+                if (sortBy === 'price_asc') return Number(a.harga || 0) - Number(b.harga || 0);
+                if (sortBy === 'price_desc') return Number(b.harga || 0) - Number(a.harga || 0);
+                if (sortBy === 'name_asc') return String(a.nama || '').localeCompare(String(b.nama || ''), 'id');
+                if (sortBy === 'name_desc') return String(b.nama || '').localeCompare(String(a.nama || ''), 'id');
                 return Number(b.id || 0) - Number(a.id || 0);
             });
-
-            const totalPages = Math.max(
-                1,
-                Math.ceil(filteredProducts.length / ITEMS_PER_PAGE)
-            );
-
-            if (currentPage > totalPages) {
-                currentPage = totalPages;
-            }
 
             renderProducts();
             renderPagination();
         }
 
         function renderProducts() {
-            const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-            const pageProducts = filteredProducts.slice(
-                startIndex,
-                startIndex + ITEMS_PER_PAGE
-            );
+            const total = filteredProducts.length;
+            resultCount.innerHTML = `Menampilkan <strong>${total}</strong> produk`;
 
-            resultCount.textContent =
-                `Menampilkan ${filteredProducts.length} produk`;
-
-            if (pageProducts.length === 0) {
+            if (total === 0) {
                 productList.innerHTML = `
                     <div class="state-message">
-                        <span class="state-icon">🔎</span>
+                        <span class="state-icon">🔍</span>
                         <strong>Produk tidak ditemukan</strong>
-                        Coba gunakan kata kunci atau kategori yang berbeda.
+                        Coba ubah kata kunci pencarian atau pilih kategori lain.
                     </div>
                 `;
                 return;
             }
 
-            productList.innerHTML = pageProducts.map((product, index) => {
-                const imageUrl = product.foto_utama_url || '';
-                const stock = Number(product.stok || 0);
-                const categoryName = getCategoryName(product);
-                const partnerName = getPartnerName(product);
-                const detailUrl = `/produk/${encodeURIComponent(product.slug || '')}`;
+            const start = (currentPage - 1) * ITEMS_PER_PAGE;
+            const pageItems = filteredProducts.slice(start, start + ITEMS_PER_PAGE);
 
-                const imageHTML = imageUrl
-                    ? `
-                        <img
-                            class="product-image"
-                            src="${escapeHTML(imageUrl)}"
-                            alt="${escapeHTML(product.nama)}"
-                            loading="lazy"
-                            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-                        >
-                        <div class="image-placeholder" style="display:none">
-                            <span>📦</span>
-                            Foto tidak tersedia
-                        </div>
-                    `
-                    : `
-                        <div class="image-placeholder">
-                            <span>📦</span>
-                            Foto belum tersedia
-                        </div>
-                    `;
+            productList.innerHTML = pageItems.map(product => {
+                const stok = Number(product.stok || 0);
+                const imgUrl = getProductImage(product);
+                const detailUrl = `/produk/${escapeHTML(product.slug || product.id)}`;
 
                 return `
-                    <article class="product-card" style="animation-delay:${Math.min(index * 45, 350)}ms">
-                        <div class="product-image-wrap">
-                            ${imageHTML}
-                            <span class="stock-label ${stock <= 0 ? 'empty' : ''}">
-                                ${stock > 0 ? `Stok ${escapeHTML(stock)}` : 'Stok habis'}
+                    <article class="product-card">
+                        <a href="${detailUrl}" class="product-image-wrap">
+                            <span class="stock-label ${stok > 0 ? '' : 'empty'}">
+                                ${stok > 0 ? `Stok: ${stok}` : 'Stok Habis'}
                             </span>
-                        </div>
+                            ${imgUrl
+                                ? `<img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(product.nama)}" class="product-image" loading="lazy">`
+                                : `<div class="image-placeholder"><span>📦</span><small>Belum ada foto</small></div>`
+                            }
+                        </a>
 
                         <div class="product-info">
-                            <div class="product-category">
-                                ${escapeHTML(categoryName)}
-                            </div>
-
+                            <div class="product-category">${escapeHTML(getCategoryName(product))}</div>
                             <h3 class="product-name">
-                                ${escapeHTML(product.nama)}
+                                <a href="${detailUrl}">${escapeHTML(product.nama)}</a>
                             </h3>
-
-                            <p class="product-partner">
-                                Oleh ${escapeHTML(partnerName)}
-                            </p>
-
-                            <div class="product-price">
-                                ${formatRupiah(product.harga)}
-                            </div>
+                            <div class="product-partner">🏪 ${escapeHTML(getPartnerName(product))}</div>
+                            <div class="product-price">${formatRupiah(product.harga)}</div>
 
                             <div class="product-actions">
-                                <a class="detail-button" href="${detailUrl}">
-                                    Lihat Detail
-                                </a>
-
+                                <a href="${detailUrl}" class="detail-button">Lihat Detail</a>
                                 <button
-                                    class="cart-button"
                                     type="button"
+                                    class="cart-button"
                                     title="Tambah ke keranjang"
-                                    aria-label="Tambah ${escapeHTML(product.nama)} ke keranjang"
-                                    data-product-id="${escapeHTML(product.id)}"
-                                    ${stock <= 0 ? 'disabled' : ''}
-                                >
-                                    +
+                                    ${stok <= 0 ? 'disabled' : ''}
+                                    onclick="addToCart(${Number(product.id)}, '${escapeHTML(product.nama)}')">
+                                    🛒
                                 </button>
                             </div>
                         </div>
                     </article>
                 `;
             }).join('');
-
-            productList.querySelectorAll('.cart-button').forEach(button => {
-                button.addEventListener('click', () => {
-                    addToCart(button.dataset.productId, button);
-                });
-            });
         }
 
         function renderPagination() {
-            const totalPages = Math.ceil(
-                filteredProducts.length / ITEMS_PER_PAGE
-            );
-
+            const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
             if (totalPages <= 1) {
                 pagination.innerHTML = '';
                 return;
             }
 
             let html = `
-                <button class="page-button" data-page="${currentPage - 1}"
-                    ${currentPage === 1 ? 'disabled' : ''}>
-                    ‹
+                <button class="page-button" type="button" ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">
+                    ←
                 </button>
             `;
 
-            for (let page = 1; page <= totalPages; page++) {
-                if (
-                    page === 1
-                    || page === totalPages
-                    || Math.abs(page - currentPage) <= 1
-                ) {
-                    html += `
-                        <button
-                            class="page-button ${page === currentPage ? 'active' : ''}"
-                            data-page="${page}">
-                            ${page}
-                        </button>
-                    `;
-                } else if (
-                    page === currentPage - 2
-                    || page === currentPage + 2
-                ) {
-                    html += `<span>…</span>`;
-                }
+            for (let i = 1; i <= totalPages; i++) {
+                html += `
+                    <button class="page-button ${i === currentPage ? 'active' : ''}" type="button" onclick="goToPage(${i})">
+                        ${i}
+                    </button>
+                `;
             }
 
             html += `
-                <button class="page-button" data-page="${currentPage + 1}"
-                    ${currentPage === totalPages ? 'disabled' : ''}>
-                    ›
+                <button class="page-button" type="button" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">
+                    →
                 </button>
             `;
 
             pagination.innerHTML = html;
-
-            pagination.querySelectorAll('button[data-page]').forEach(button => {
-                button.addEventListener('click', () => {
-                    const nextPage = Number(button.dataset.page);
-
-                    if (nextPage < 1 || nextPage > totalPages) return;
-
-                    currentPage = nextPage;
-                    renderProducts();
-                    renderPagination();
-
-                    document.getElementById('katalog').scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                });
-            });
         }
 
-        async function addToCart(productId, button) {
-            const token = sessionStorage.getItem('mooya_token');
+        function goToPage(page) {
+            currentPage = page;
+            renderProducts();
+            renderPagination();
+            document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+        }
 
-            if (!token) {
-                showToast('Silakan login terlebih dahulu untuk berbelanja.');
-                setTimeout(() => {
-                    window.location.href = '/akses';
-                }, 1200);
-                return;
-            }
-
-            const originalText = button.textContent;
-            button.disabled = true;
-            button.textContent = '…';
+        async function addToCart(produkId, namaProduk) {
+            const csrf = document.querySelector('meta[name="csrf-token"]')?.content;
+            const token = SESSION_TOKEN || sessionStorage.getItem('mooya_token');
 
             try {
+                const headers = {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': csrf
+                };
+                if (token) {
+                    headers['Authorization'] = `Bearer ${token}`;
+                }
+
                 const response = await fetch(`${API_URL}/keranjang`, {
                     method: 'POST',
-                    headers: {
-                        'Accept': 'application/json',
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}`
-                    },
-                    body: JSON.stringify({
-                        produk_id: Number(productId),
-                        jumlah: 1
-                    })
+                    credentials: 'same-origin',
+                    headers,
+                    body: JSON.stringify({ produk_id: produkId, jumlah: 1 })
                 });
 
-                const result = await response.json();
-
-                if (response.status === 401 || response.status === 403) {
-                    showToast('Sesi login tidak berlaku. Silakan login kembali.');
+                if (response.status === 401) {
+                    showToast('Silakan masuk terlebih dahulu untuk belanja.');
+                    setTimeout(() => window.location.href = '/akses', 1100);
                     return;
                 }
 
+                const result = await response.json();
                 if (!response.ok) {
-                    throw new Error(
-                        result.message || 'Produk gagal ditambahkan ke keranjang.'
-                    );
+                    showToast(result.message || 'Gagal menambahkan produk ke keranjang.');
+                    return;
                 }
 
-                showToast(result.message || 'Produk berhasil ditambahkan ke keranjang.');
+                showToast(`✓ "${namaProduk}" ditambahkan ke keranjang!`);
             } catch (error) {
-                showToast(error.message || 'Terjadi kesalahan saat menambahkan produk.');
-            } finally {
-                button.disabled = false;
-                button.textContent = originalText;
+                showToast('Terjadi kesalahan jaringan saat menambahkan ke keranjang.');
             }
         }
 
-        async function initializeCatalog() {
-            productList.innerHTML = `
-                <div class="state-message">
-                    <span class="state-icon">⏳</span>
-                    <strong>Sedang memuat katalog</strong>
-                    Mengambil data produk dari Mooya...
-                </div>
-            `;
-
+        async function initCatalog() {
             try {
                 const [products, categories] = await Promise.all([
                     fetchAllProducts(),
-                    fetchCategories()
+                    fetchCategories().catch(() => [])
                 ]);
 
                 allProducts = products;
@@ -1495,26 +1221,16 @@
                 renderCategories();
                 applyFilters();
             } catch (error) {
-                console.error('Catalog error:', error);
-
-                resultCount.textContent = 'Katalog belum dapat dimuat';
-
+                resultCount.textContent = 'Gagal memuat produk';
                 productList.innerHTML = `
                     <div class="state-message">
                         <span class="state-icon">⚠️</span>
                         <strong>Gagal memuat katalog</strong>
                         ${escapeHTML(error.message)}
                         <br>
-                        <button class="retry-button" id="retryButton">
-                            Coba Lagi
-                        </button>
+                        <button type="button" class="retry-button" onclick="initCatalog()">Coba Lagi</button>
                     </div>
                 `;
-
-                document.getElementById('retryButton').addEventListener(
-                    'click',
-                    initializeCatalog
-                );
             }
         }
 
@@ -1528,7 +1244,8 @@
             applyFilters();
         });
 
-        initializeCatalog();
+        initCatalog();
     </script>
+
 </body>
 </html>
