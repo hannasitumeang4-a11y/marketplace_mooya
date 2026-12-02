@@ -12,17 +12,17 @@
 
     <style>
         :root {
-            --navy: #172C45;
-            --navy-dark: #102237;
-            --green: #72977A;
-            --green-dark: #527B5A;
-            --green-light: #E4EDE4;
-            --cream: #F8F6F1;
+            --navy: #800020;
+            --navy-dark: #4A0014;
+            --green: #D4AF37;
+            --green-dark: #8A6D1F;
+            --green-light: #F6EFD2;
+            --cream: #FAF9F6;
             --white: #FFFFFF;
-            --text: #172C45;
-            --muted: #687486;
-            --border: #ECEAE4;
-            --shadow: 0 12px 35px #172c4510;
+            --text: #1F2937;
+            --muted: #6B7280;
+            --border: #EAE6DC;
+            --shadow: 0 12px 35px #5a141410;
         }
 
         * {
@@ -65,7 +65,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 15px #172c450b;
+            box-shadow: 0 2px 15px #5a14140b;
         }
 
         .logo {
@@ -75,7 +75,7 @@
         }
 
         .logo span {
-            color: var(--green);
+            color: var(--green-dark);
         }
 
         .nav-links {
@@ -88,7 +88,7 @@
 
         .nav-links a:hover,
         .nav-links a.active {
-            color: var(--green);
+            color: var(--green-dark);
             font-weight: 600;
         }
 
@@ -114,14 +114,14 @@
         }
 
         .btn:disabled {
-            background: #CBD2D9;
+            background: #D5D8DD;
             cursor: not-allowed;
             transform: none;
         }
 
         .btn-outline {
             background: transparent;
-            color: var(--navy);
+            color: #1F2937;
             border: 1px solid var(--navy);
         }
 
@@ -161,7 +161,7 @@
         .page-top h1 {
             font-size: clamp(26px, 3.5vw, 34px);
             font-weight: 800;
-            color: var(--navy);
+            color: #1F2937;
             line-height: 1.2;
         }
 
@@ -179,7 +179,7 @@
             border-radius: 9px;
             background: white;
             border: 1px solid var(--border);
-            color: var(--navy);
+            color: #1F2937;
             font-size: 12px;
             font-weight: 600;
             transition: .2s;
@@ -195,7 +195,7 @@
             display: none;
             background: var(--green-light);
             color: var(--green-dark);
-            border: 1px solid #C6DAC8;
+            border: 1px solid #F3EBC8;
             padding: 13px 18px;
             border-radius: 12px;
             font-size: 13px;
@@ -235,7 +235,7 @@
         .panel-header h3 {
             font-size: 17px;
             font-weight: 700;
-            color: var(--navy);
+            color: #1F2937;
         }
 
         /* CART ITEM CARD */
@@ -258,14 +258,14 @@
         }
 
         .cart-item:hover {
-            border-color: #D6DDD5;
+            border-color: #DDD6C5;
         }
 
         .item-thumb {
             width: 74px;
             height: 74px;
             border-radius: 12px;
-            background: #EAE6DE;
+            background: #EAE6DC;
             display: grid;
             place-items: center;
             font-size: 28px;
@@ -282,7 +282,7 @@
         .item-details h4 {
             font-size: 15px;
             font-weight: 700;
-            color: var(--navy);
+            color: #1F2937;
             margin-bottom: 3px;
         }
 
@@ -320,7 +320,7 @@
             height: 100%;
             border: none;
             background: transparent;
-            color: var(--navy);
+            color: #1F2937;
             font-size: 15px;
             font-weight: 700;
             cursor: pointer;
@@ -342,7 +342,7 @@
             text-align: center;
             font-size: 13px;
             font-weight: 700;
-            color: var(--navy);
+            color: #1F2937;
         }
 
         .item-subtotal {
@@ -351,7 +351,7 @@
         }
 
         .item-subtotal strong {
-            color: var(--navy);
+            color: #1F2937;
             font-size: 14px;
         }
 
@@ -387,7 +387,7 @@
         .empty-state strong {
             display: block;
             font-size: 17px;
-            color: var(--navy);
+            color: #1F2937;
             margin-bottom: 6px;
         }
 
@@ -410,7 +410,7 @@
         }
 
         .summary-row strong {
-            color: var(--navy);
+            color: #1F2937;
         }
 
         .summary-total {
@@ -419,10 +419,10 @@
             align-items: center;
             padding-top: 16px;
             margin-top: 14px;
-            border-top: 1px dashed #D6DDD5;
+            border-top: 1px dashed #DDD6C5;
             font-size: 14px;
             font-weight: 700;
-            color: var(--navy);
+            color: #1F2937;
         }
 
         .summary-total strong {
@@ -440,7 +440,7 @@
             display: block;
             font-size: 12px;
             font-weight: 600;
-            color: var(--navy);
+            color: #1F2937;
             margin-bottom: 6px;
         }
 
@@ -450,7 +450,7 @@
             border: 1px solid var(--border);
             border-radius: 10px;
             background: var(--cream);
-            color: var(--navy);
+            color: #1F2937;
             font-size: 13px;
             outline: none;
             resize: vertical;
@@ -460,7 +460,7 @@
         .form-control:focus {
             border-color: var(--green);
             background: white;
-            box-shadow: 0 0 0 3px rgba(114, 151, 122, .15);
+            box-shadow: 0 0 0 3px rgba(212,175,55, .15);
         }
 
         .btn-checkout {
@@ -482,7 +482,7 @@
         }
 
         footer p {
-            color: #B6C0CA;
+            color: #C7CBD1;
             font-size: 11px;
             margin-top: 10px;
         }
@@ -522,37 +522,20 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/mooya-ui.css">
+    <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script defer src="/js/mooya-ui.js"></script>
 </head>
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar">
-        <a href="/" class="logo">MOO<span>YA.</span></a>
-
-        <div class="nav-links">
-            <a href="/">Beranda</a>
-            <a href="/katalog">Produk</a>
-
-            @auth
-                <a href="/pembeli/pesanan">Pesanan Saya</a>
-                <a href="/keranjang" class="btn btn-outline">🛒 Keranjang</a>
-                <a href="{{ route('dashboard.redirect') }}" class="btn">Akun ({{ auth()->user()->name }})</a>
-                <form action="{{ route('logout') }}" method="POST" style="display:inline" onsubmit="sessionStorage.removeItem('mooya_token')">
-                    @csrf
-                    <button type="submit" class="btn btn-outline" style="padding:11px 16px">Logout</button>
-                </form>
-            @else
-                <a href="/keranjang" class="btn btn-outline">🛒 Keranjang</a>
-                <a href="/akses" class="btn">Masuk / Daftar</a>
-            @endauth
-        </div>
-    </nav>
+    @include('partials.pembeli-navbar', ['aktif' => 'keranjang'])
 
     <!-- MAIN -->
     <main class="main-wrap">
         <div class="page-top">
             <div>
-                <span class="tag">🛍️ Belanja Mooya</span>
+                <span class="tag"><i data-lucide="shopping-bag"></i> Belanja Mooya</span>
                 <h1>Keranjang Belanja</h1>
                 <p>Periksa kembali produk pilihanmu sebelum melanjutkan ke pembayaran.</p>
             </div>
@@ -571,7 +554,7 @@
 
                 <div id="cartItems" class="cart-list">
                     <div class="empty-state">
-                        <span class="icon">⏳</span>
+                        <span class="icon"><i data-lucide="loader"></i></span>
                         <strong>Memuat Keranjang</strong>
                         Mohon tunggu sebentar...
                     </div>
@@ -602,18 +585,24 @@
                     </div>
 
                     <form id="checkoutForm">
-                        <div class="form-group">
-                            <label for="alamat">Alamat lengkap penerima *</label>
-                            <textarea
-                                id="alamat"
-                                name="alamat_pengiriman"
-                                class="form-control"
-                                rows="4"
-                                minlength="10"
-                                maxlength="500"
-                                required
-                                placeholder="Masukkan alamat lengkap penerima (jalan, nomor rumah, kelurahan, kecamatan, kota)..."
-                            >{{ auth()->user()->alamat ?? '' }}</textarea>
+                        <div id="blokAlamat">
+                            <div style="background:#F6EFD2;border:1px solid #E6D79A;border-radius:14px;padding:14px 16px;margin-bottom:12px">
+                                <strong style="font-size:13px">Alamat dari profilmu</strong>
+                                <p style="font-size:13px;margin:6px 0 8px;line-height:1.6">{{ trim(auth()->user()->alamat ?? '') ?: 'Belum ada alamat di profil. Isi alamat pengiriman di bawah.' }}</p>
+                                <a href="{{ route('profil') }}" style="font-size:12px;font-weight:700;color:#800020">Ubah alamat di profil</a>
+                            </div>
+                            <label style="display:flex;gap:10px;align-items:center;font-size:13px;font-weight:600;margin-bottom:12px;cursor:pointer;min-height:44px">
+                                <input type="checkbox" id="alamatLain"> Kirim ke alamat lain (hanya untuk pesanan ini)
+                            </label>
+                            <div class="form-group" id="alamatLainBox" hidden>
+                                <label for="alamat">Alamat lengkap penerima *</label>
+                                <textarea id="alamat" name="alamat_pengiriman" class="form-control" rows="4" minlength="10" maxlength="500"
+                                    placeholder="Masukkan alamat lengkap penerima (jalan, nomor rumah, kelurahan, kecamatan, kota)..."></textarea>
+                                <small style="color:#6B7280">Alamat ini hanya dipakai untuk pesanan ini. Alamat di profilmu tidak berubah.</small>
+                            </div>
+                        </div>
+                        <div id="catatanJasa" hidden style="background:#F6EFD2;border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:13px;line-height:1.7">
+                            <strong>Pesanan layanan jasa</strong><br>Tidak perlu mengisi alamat pengiriman. Mitra akan menghubungimu lewat chat.
                         </div>
 
                         <div class="form-group">
@@ -668,6 +657,13 @@
         }
 
         const API_URL = window.location.origin + '/api';
+
+        // Mode "Beli Sekarang": /pembeli/keranjang?langsung=<slug>&qty=<n>
+        // Hanya produk itu yang dibayar; isi keranjang asli tidak berubah.
+        const PARAMS = new URLSearchParams(window.location.search);
+        const LANGSUNG_SLUG = PARAMS.get('langsung');
+        const LANGSUNG_QTY = Math.max(1, parseInt(PARAMS.get('qty') || '1', 10) || 1);
+        const MODE_LANGSUNG = !!LANGSUNG_SLUG;
 
         const cartItems = document.getElementById('cartItems');
         const cartTitle = document.getElementById('cartTitle');
@@ -748,15 +744,47 @@
             return result;
         }
 
+        async function loadLangsung() {
+            const res = await fetch(`${API_URL}/produk/${encodeURIComponent(LANGSUNG_SLUG)}`, { headers: { 'Accept': 'application/json' } });
+            const p = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(p.message || 'Produk tidak ditemukan atau sudah tidak tersedia.');
+
+            const stok = Number(p.stok || 0);
+            if (stok <= 0) throw new Error('Stok produk ini habis.');
+
+            const jumlah = Math.min(LANGSUNG_QTY, stok);
+            const harga = Number(p.harga_efektif ?? p.harga);
+            const foto = p.foto_utama_url || (p.fotos && p.fotos[0] ? (p.fotos[0].url || '/storage/' + p.fotos[0].path) : null);
+
+            currentCart = {
+                total: harga * jumlah,
+                semua_jasa: p.jenis === 'jasa',
+                items: [{
+                    id: 0, produk_id: p.id, nama: p.nama, mitra: p.mitra?.nama_usaha || '-',
+                    harga, jumlah, subtotal: harga * jumlah, stok, foto_url: foto
+                }]
+            };
+
+            document.title = 'Beli Sekarang - Mooya';
+            const h1 = document.querySelector('.page-top h1');
+            const sub = document.querySelector('.page-top p');
+            if (h1) h1.textContent = 'Beli Sekarang';
+            if (sub) sub.textContent = 'Hanya produk ini yang dibayar. Isi keranjangmu tidak berubah.';
+        }
+
         async function loadCart() {
             try {
-                const result = await apiRequest('/keranjang');
-                currentCart = result.ringkasan || result.data || result;
+                if (MODE_LANGSUNG) {
+                    await loadLangsung();
+                } else {
+                    const result = await apiRequest('/keranjang');
+                    currentCart = result.ringkasan || result.data || result;
+                }
                 renderCart();
             } catch (error) {
                 cartItems.innerHTML = `
                     <div class="empty-state">
-                        <span class="icon">⚠️</span>
+                        <span class="icon"><i data-lucide="triangle-alert"></i></span>
                         <strong>Gagal Memuat Keranjang</strong>
                         <p>${escapeHTML(error.message)}</p>
                     </div>
@@ -768,12 +796,12 @@
         function renderCart() {
             const items = currentCart?.items || [];
 
-            cartTitle.textContent = `Produk dalam Keranjang (${items.length})`;
+            cartTitle.textContent = MODE_LANGSUNG ? 'Produk yang Dibeli' : `Produk dalam Keranjang (${items.length})`;
 
             if (items.length === 0) {
                 cartItems.innerHTML = `
                     <div class="empty-state">
-                        <span class="icon">🛒</span>
+                        <span class="icon"><i data-lucide="shopping-cart"></i></span>
                         <strong>Keranjang belanjamu masih kosong</strong>
                         <p style="margin-bottom:18px;">Yuk temukan berbagai produk lokal menarik dari mitra Mooya.</p>
                         <a href="/katalog" class="btn">Mulai Belanja →</a>
@@ -795,13 +823,13 @@
                         <div class="item-thumb">
                             ${imgUrl
                                 ? `<img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(item.nama)}">`
-                                : `📦`
+                                : `<i data-lucide="package"></i>`
                             }
                         </div>
 
                         <div class="item-details">
                             <h4>${escapeHTML(item.nama)}</h4>
-                            <div class="item-mitra">🏪 Mitra: ${escapeHTML(item.mitra || '-')}</div>
+                            <div class="item-mitra"><i data-lucide="store"></i> Mitra: ${escapeHTML(item.mitra || '-')}</div>
                             <div class="item-price">${formatRupiah(item.harga)}</div>
                         </div>
 
@@ -849,6 +877,16 @@
         }
 
         async function changeQuantity(itemId, quantity) {
+            if (MODE_LANGSUNG) {
+                const it = currentCart.items[0];
+                if (quantity < 1) return;
+                if (quantity > it.stok) { showMessage(`Stok tersedia hanya ${it.stok}.`); return; }
+                it.jumlah = quantity;
+                it.subtotal = it.harga * quantity;
+                currentCart.total = it.subtotal;
+                renderCart();
+                return;
+            }
             if (isProcessing) return;
 
             if (quantity <= 0) {
@@ -877,6 +915,12 @@
         }
 
         async function deleteItem(itemId) {
+            if (MODE_LANGSUNG) {
+                if (confirm('Batalkan pembelian ini?')) {
+                    if (history.length > 1) { history.back(); } else { window.location.href = '/katalog'; }
+                }
+                return;
+            }
             if (isProcessing) return;
 
             const yakin = confirm('Apakah kamu yakin ingin menghapus produk ini?');
@@ -920,6 +964,21 @@
             }
         }
 
+        const ALAMAT_PROFIL = @json(trim(auth()->user()->alamat ?? ''));
+
+        // Tampilkan blok alamat sesuai isi keranjang: jasa murni = tanpa alamat; barang = alamat profil atau alamat lain.
+        function aturAlamat() {
+            const jasa = !!(currentCart && currentCart.semua_jasa);
+            const lain = document.getElementById('alamatLain');
+            const pakaiLain = lain.checked || !ALAMAT_PROFIL;
+            document.getElementById('blokAlamat').hidden = jasa;
+            document.getElementById('catatanJasa').hidden = !jasa;
+            document.getElementById('alamatLainBox').hidden = jasa || !pakaiLain;
+            if (!ALAMAT_PROFIL) { lain.checked = true; lain.disabled = true; }
+        }
+        setInterval(aturAlamat, 400);
+        document.getElementById('alamatLain').addEventListener('change', aturAlamat);
+
         async function checkout(event) {
             event.preventDefault();
 
@@ -931,10 +990,12 @@
                 return;
             }
 
-            const alamat = document.getElementById('alamat').value.trim();
+            const semuaJasa = !!currentCart?.semua_jasa;
+            const pakaiLain = document.getElementById('alamatLain').checked || !ALAMAT_PROFIL;
+            const alamat = semuaJasa ? '' : (pakaiLain ? document.getElementById('alamat').value.trim() : ALAMAT_PROFIL);
             const catatan = document.getElementById('catatan').value.trim();
 
-            if (alamat.length < 10) {
+            if (!semuaJasa && alamat.length < 10) {
                 showMessage('Alamat pengiriman minimal 10 karakter.');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 return;
@@ -949,7 +1010,7 @@
                 const token = getToken();
                 const csrf = document.querySelector('meta[name="csrf-token"]')?.content;
 
-                const response = await fetch(API_URL + '/checkout', {
+                const response = await fetch(API_URL + (MODE_LANGSUNG ? '/checkout/langsung' : '/checkout'), {
                     method: 'POST',
                     credentials: 'same-origin',
                     headers: {
@@ -960,8 +1021,9 @@
                         ...(token ? { 'Authorization': `Bearer ${token}` } : {})
                     },
                     body: JSON.stringify({
-                        alamat_pengiriman: alamat,
-                        catatan: catatan || null
+                        alamat_pengiriman: alamat || null,
+                        catatan: catatan || null,
+                        ...(MODE_LANGSUNG ? { produk_id: items[0].produk_id, jumlah: items[0].jumlah } : {})
                     })
                 });
 
@@ -1030,5 +1092,6 @@
         loadCart();
     </script>
 
+@include('partials.chat-widget')
 </body>
 </html>

@@ -12,17 +12,17 @@
 
     <style>
         :root {
-            --navy: #172C45;
-            --navy-dark: #102237;
-            --green: #72977A;
-            --green-dark: #527B5A;
-            --green-light: #E4EDE4;
-            --cream: #F8F6F1;
+            --navy: #800020;
+            --navy-dark: #4A0014;
+            --green: #D4AF37;
+            --green-dark: #8A6D1F;
+            --green-light: #F6EFD2;
+            --cream: #FAF9F6;
             --white: #FFFFFF;
-            --text: #172C45;
-            --muted: #687486;
-            --border: #ECEAE4;
-            --shadow: 0 12px 35px #172c4510;
+            --text: #1F2937;
+            --muted: #6B7280;
+            --border: #EAE6DC;
+            --shadow: 0 12px 35px #5a141410;
         }
 
         * {
@@ -65,7 +65,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 15px #172c450b;
+            box-shadow: 0 2px 15px #5a14140b;
         }
 
         .logo {
@@ -75,7 +75,7 @@
         }
 
         .logo span {
-            color: var(--green);
+            color: var(--green-dark);
         }
 
         .nav-links {
@@ -88,7 +88,7 @@
 
         .nav-links a:hover,
         .nav-links a.active {
-            color: var(--green);
+            color: var(--green-dark);
             font-weight: 600;
         }
 
@@ -114,14 +114,14 @@
         }
 
         .btn:disabled {
-            background: #CBD2D9;
+            background: #D5D8DD;
             cursor: not-allowed;
             transform: none;
         }
 
         .btn-outline {
             background: transparent;
-            color: var(--navy);
+            color: #1F2937;
             border: 1px solid var(--navy);
         }
 
@@ -158,7 +158,7 @@
         }
 
         .breadcrumb-trail span.current {
-            color: var(--navy);
+            color: #1F2937;
             font-weight: 600;
         }
 
@@ -170,7 +170,7 @@
             border-radius: 9px;
             background: white;
             border: 1px solid var(--border);
-            color: var(--navy);
+            color: #1F2937;
             font-size: 12px;
             font-weight: 600;
             transition: .2s;
@@ -202,7 +202,7 @@
             height: 410px;
             border-radius: 16px;
             overflow: hidden;
-            background: #EFECE6;
+            background: #EAE6DC;
             display: grid;
             place-items: center;
             position: relative;
@@ -241,7 +241,7 @@
             overflow: hidden;
             border: 2px solid transparent;
             cursor: pointer;
-            background: #EFECE6;
+            background: #EAE6DC;
             transition: .2s;
         }
 
@@ -294,7 +294,7 @@
 
         .stock-badge {
             display: inline-block;
-            background: #EEF6F0;
+            background: #F7F5EF;
             color: var(--green-dark);
             padding: 6px 14px;
             border-radius: 30px;
@@ -311,7 +311,7 @@
             font-size: clamp(24px, 3vw, 32px);
             font-weight: 800;
             line-height: 1.25;
-            color: var(--navy);
+            color: #1F2937;
             margin-bottom: 12px;
         }
 
@@ -325,7 +325,7 @@
         }
 
         .meta-rating strong {
-            color: var(--navy);
+            color: #1F2937;
         }
 
         .price-box {
@@ -346,13 +346,13 @@
         .price-value {
             font-size: 28px;
             font-weight: 800;
-            color: var(--navy);
+            color: #1F2937;
         }
 
         .section-sub {
             font-size: 14px;
             font-weight: 700;
-            color: var(--navy);
+            color: #1F2937;
             margin-bottom: 8px;
         }
 
@@ -391,7 +391,7 @@
             background: transparent;
             font-size: 17px;
             font-weight: 700;
-            color: var(--navy);
+            color: #1F2937;
             cursor: pointer;
             transition: .2s;
         }
@@ -408,13 +408,13 @@
             background: transparent;
             font-size: 14px;
             font-weight: 700;
-            color: var(--navy);
+            color: #1F2937;
             outline: none;
         }
 
         .btn-add-cart {
             flex: 1;
-            min-width: 200px;
+            min-width: 160px;
             height: 46px;
             font-size: 13px;
         }
@@ -443,7 +443,7 @@
         .mitra-header h3 {
             font-size: 17px;
             font-weight: 700;
-            color: var(--navy);
+            color: #1F2937;
         }
 
         .mitra-header span {
@@ -474,14 +474,14 @@
 
         .mitra-item strong {
             font-size: 13px;
-            color: var(--navy);
+            color: #1F2937;
         }
 
         /* STATE MESSAGE */
         .state-box {
             background: white;
             border-radius: 20px;
-            border: 1px dashed #D3D7D0;
+            border: 1px dashed #DDD6C5;
             padding: 65px 24px;
             text-align: center;
             color: var(--muted);
@@ -496,7 +496,7 @@
         .state-box strong {
             display: block;
             font-size: 18px;
-            color: var(--navy);
+            color: #1F2937;
             margin-bottom: 6px;
         }
 
@@ -512,7 +512,7 @@
         }
 
         footer p {
-            color: #B6C0CA;
+            color: #C7CBD1;
             font-size: 11px;
             margin-top: 10px;
         }
@@ -528,7 +528,7 @@
             border-radius: 12px;
             background: var(--navy);
             color: white;
-            box-shadow: 0 12px 30px #172c4530;
+            box-shadow: 0 12px 30px #5a141430;
             font-size: 13px;
             opacity: 0;
             pointer-events: none;
@@ -569,31 +569,14 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/mooya-ui.css">
+    <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script defer src="/js/mooya-ui.js"></script>
 </head>
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar">
-        <a href="/" class="logo">MOO<span>YA.</span></a>
-
-        <div class="nav-links">
-            <a href="/">Beranda</a>
-            <a href="/#tentang" class="optional">Tentang</a>
-            <a href="/katalog" class="active">Produk</a>
-
-            @auth
-                <a href="/keranjang" class="btn btn-outline">🛒 Keranjang</a>
-                <a href="{{ route('dashboard.redirect') }}" class="btn">Akun ({{ auth()->user()->name }})</a>
-                <form action="{{ route('logout') }}" method="POST" style="display:inline" onsubmit="sessionStorage.removeItem('mooya_token')">
-                    @csrf
-                    <button type="submit" class="btn btn-outline" style="padding:11px 16px">Logout</button>
-                </form>
-            @else
-                <a href="/keranjang" class="btn btn-outline">🛒 Keranjang</a>
-                <a href="/akses" class="btn">Masuk / Daftar</a>
-            @endauth
-        </div>
-    </nav>
+    @include('partials.pembeli-navbar', ['aktif' => 'produk'])
 
     <!-- MAIN CONTENT -->
     <main class="main-wrap">
@@ -611,7 +594,7 @@
 
         <div id="productDetail">
             <div class="state-box">
-                <span class="icon">⏳</span>
+                <span class="icon"><i data-lucide="loader"></i></span>
                 <strong>Memuat Detail Produk</strong>
                 Mohon tunggu sebentar...
             </div>
@@ -630,7 +613,7 @@
             <p><a href="/">Beranda</a></p>
             <p><a href="/katalog">Katalog Produk</a></p>
             @auth
-                <p><a href="{{ route('dashboard.redirect') }}">Dashboard Akun</a></p>
+                <p><a href="{{ route('profil') }}">Profil Saya</a></p>
             @else
                 <p><a href="/akses">Masuk / Daftar</a></p>
             @endauth
@@ -651,6 +634,8 @@
         }
 
         const productSlug = @json($slug);
+        const LOGGED_IN = @json(auth()->check());
+        const USER_ROLE = @json(auth()->user()?->role);
         const productDetail = document.getElementById('productDetail');
         const breadcrumbTitle = document.getElementById('breadcrumbTitle');
         const toast = document.getElementById('toast');
@@ -701,6 +686,21 @@
             if (current < 1) current = 1;
             if (maxStok > 0 && current > maxStok) current = maxStok;
             input.value = current;
+        }
+
+        // "Beli Sekarang": langsung ke checkout hanya untuk produk ini. Isi keranjang tidak disentuh.
+        function beliSekarang() {
+            if (!LOGGED_IN) {
+                showToast('Silakan masuk terlebih dahulu untuk belanja.');
+                setTimeout(() => window.location.href = '/akses', 1100);
+                return;
+            }
+            if (USER_ROLE !== 'pembeli') {
+                showToast('Hanya akun pembeli yang bisa berbelanja.');
+                return;
+            }
+            const qty = Math.max(1, parseInt(document.getElementById('qtyInput')?.value || '1', 10));
+            window.location.href = `/pembeli/keranjang?langsung=${encodeURIComponent(productSlug)}&qty=${qty}`;
         }
 
         async function addToCart(produkId, namaProduk) {
@@ -774,7 +774,7 @@
 
                 const imageHtml = primaryImage
                     ? `<img id="mainProductImage" src="${escapeHTML(primaryImage)}" alt="${escapeHTML(product.nama)}">`
-                    : `<div class="image-placeholder"><span>📦</span><p>Foto produk belum tersedia</p></div>`;
+                    : `<div class="image-placeholder"><span><i data-lucide="package"></i></span><p>Foto produk belum tersedia</p></div>`;
 
                 const thumbsHtml = fotos.length > 1
                     ? `<div class="thumb-list">
@@ -794,8 +794,8 @@
                     : 'Stok habis';
 
                 const ratingText = product.rating_rata !== null && product.rating_rata !== undefined
-                    ? `⭐ ${escapeHTML(product.rating_rata)} (${escapeHTML(product.ulasans_count || 0)} ulasan)`
-                    : `⭐ Belum ada ulasan (${escapeHTML(product.ulasans_count || 0)})`;
+                    ? `<i data-lucide="star"></i> ${escapeHTML(product.rating_rata)} (${escapeHTML(product.ulasans_count || 0)} ulasan)`
+                    : `<i data-lucide="star"></i> Belum ada ulasan (${escapeHTML(product.ulasans_count || 0)})`;
 
                 const namaUsaha = product.mitra?.nama_usaha || 'Mitra Mooya';
                 const inisialUsaha = namaUsaha.charAt(0).toUpperCase();
@@ -826,7 +826,12 @@
 
                                 <div class="price-box">
                                     <span class="price-label">Harga Produk</span>
-                                    <div class="price-value">${formatRupiah(product.harga)}</div>
+                                    <div class="price-value">${product.flash
+                                ? `${formatRupiah(product.harga_efektif)} <s style="font-size:15px;color:#8B8F97;font-weight:500">${formatRupiah(product.harga)}</s> <span class="badge-flash">FLASH SALE -${product.flash.diskon_persen}%</span>`
+                                : formatRupiah(product.harga)}</div>
+                            <button type="button" class="btn btn-outline" style="margin-top:14px" onclick="bukaChat(${Number(product.mitra?.id || 0)})">
+                                <i data-lucide="message-circle"></i> Chat Penjual
+                            </button>
                                 </div>
 
                                 <h2 class="section-sub">Deskripsi Produk</h2>
@@ -839,13 +844,20 @@
                                         <button type="button" class="qty-btn" onclick="updateQty(1, ${stok})" ${stok <= 0 ? 'disabled' : ''}>+</button>
                                     </div>
 
+                                    ${stok > 0 ? `
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline btn-add-cart"
+                                        onclick="addToCart(${Number(product.id)}, '${escapeHTML(product.nama)}')">
+                                        <i data-lucide="shopping-cart"></i> Tambah ke Keranjang
+                                    </button>
                                     <button
                                         type="button"
                                         class="btn btn-add-cart"
-                                        ${stok <= 0 ? 'disabled' : ''}
-                                        onclick="addToCart(${Number(product.id)}, '${escapeHTML(product.nama)}')">
-                                        ${stok > 0 ? '🛒 Tambah ke Keranjang' : 'Stok Habis'}
-                                    </button>
+                                        onclick="beliSekarang()">
+                                        <i data-lucide="zap"></i> Beli Sekarang
+                                    </button>` : `
+                                    <button type="button" class="btn btn-add-cart" disabled>Stok Habis</button>`}
                                 </div>
                             </section>
 
@@ -854,7 +866,7 @@
                                     <div class="mitra-avatar">${escapeHTML(inisialUsaha)}</div>
                                     <div>
                                         <h3>${escapeHTML(namaUsaha)}</h3>
-                                        <span>🏪 Mitra Usaha Mooya</span>
+                                        <span><i data-lucide="store"></i> Mitra Usaha Mooya</span>
                                     </div>
                                 </div>
 
@@ -889,7 +901,7 @@
 
                 productDetail.innerHTML = `
                     <div class="state-box">
-                        <span class="icon">⚠️</span>
+                        <span class="icon"><i data-lucide="triangle-alert"></i></span>
                         <strong>Produk Tidak Ditemukan</strong>
                         <p style="margin-bottom:18px;">${escapeHTML(error.message)}</p>
                         <a href="/katalog" class="btn">← Kembali ke Katalog</a>
@@ -901,5 +913,6 @@
         loadProductDetail();
     </script>
 
+@include('partials.chat-widget')
 </body>
 </html>

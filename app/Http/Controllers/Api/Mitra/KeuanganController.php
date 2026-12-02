@@ -59,7 +59,7 @@ class KeuanganController extends Controller
     public function destroy(Request $r, int $id)
     {
         $row = KeuanganMitra::where('mitra_id', $this->mitra($r)->id)->findOrFail($id);
-        abort_if($row->tipe === 'pemasukan', 422, 'Pemasukan dari pesanan tidak bisa dihapus.');
+        abort_if($row->tipe === 'pemasukan' || $row->order_id, 422, 'Catatan dari pesanan (pemasukan dan komisi platform) tidak bisa dihapus.');
         $row->delete();
 
         return response()->json(['message' => 'Catatan dihapus.']);

@@ -26,12 +26,14 @@ class KeranjangController extends Controller
 
     private function ringkas(Keranjang $k): array
     {
-        $k->load(['items.produk.fotos', 'items.produk.mitra:id,nama_usaha']);
+        $k->load(['items.produk.fotos', 'items.produk.mitra:id,nama_usaha', 'items.produk.flashSaleAktif']);
         $total = 0;
 
         $items = $k->items->filter(fn ($i) => $i->produk)->map(function ($i) use (&$total) {
             $p = $i->produk;
-            $subtotal = $p->harga * $i->jumlah;
+            $f = $p->flashSaleAktif;
+            $harga = ($f && $f->sisa >= $i->jumlah) ? (int) $f->harga_promo : (int) $p->harga;
+            $subtotal = $harga * $i->jumlah;
             $total += $subtotal;
             $foto = $p->fotos->firstWhere('is_utama', true) ?? $p->fotos->first();
 
@@ -42,7 +44,9 @@ class KeranjangController extends Controller
                 'slug' => $p->slug,
                 'mitra_id' => $p->mitra_id,
                 'mitra' => $p->mitra?->nama_usaha,
-                'harga' => (int) $p->harga,
+                'harga' => $harga,
+                'harga_normal' => (int) $p->harga,
+                'jenis' => $p->jenis,
                 'jumlah' => $i->jumlah,
                 'subtotal' => $subtotal,
                 'stok' => (int) $p->stok,
@@ -56,6 +60,7 @@ class KeranjangController extends Controller
             'mitra' => $items->first()['mitra'] ?? null,
             'jumlah_item' => $items->sum('jumlah'),
             'total' => $total,
+            'semua_jasa' => $items->isNotEmpty() && $items->every(fn ($x) => $x['jenis'] === 'jasa'),
             'bisa_checkout' => $items->isNotEmpty() && $items->every(fn ($x) => $x['tersedia']),
             'items' => $items,
         ];

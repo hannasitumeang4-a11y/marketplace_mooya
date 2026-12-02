@@ -19,12 +19,12 @@
             <div>
                 <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px">Dari Tanggal</label>
                 <input type="date" name="dari" value="{{ $dari }}"
-                       style="padding:8px 11px;border:1px solid #D8DDD6;border-radius:8px;font-size:12px;font-family:inherit">
+                       style="padding:8px 11px;border:1px solid #DDD6C5;border-radius:8px;font-size:12px;font-family:inherit">
             </div>
             <div>
                 <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px">Sampai Tanggal</label>
                 <input type="date" name="sampai" value="{{ $sampai }}"
-                       style="padding:8px 11px;border:1px solid #D8DDD6;border-radius:8px;font-size:12px;font-family:inherit">
+                       style="padding:8px 11px;border:1px solid #DDD6C5;border-radius:8px;font-size:12px;font-family:inherit">
             </div>
             <button type="submit" style="background:var(--navy);color:white;border:none;padding:9px 15px;border-radius:8px;font-size:12px;cursor:pointer">
                 Tampilkan
@@ -33,7 +33,7 @@
 
         <button type="button" onclick="window.print()"
                 style="background:var(--green);color:white;border:none;padding:9px 15px;border-radius:8px;font-size:12px;cursor:pointer">
-            <i class="fa-solid fa-print"></i> Cetak Laporan
+            <i data-lucide="printer"></i> Cetak Laporan
         </button>
     </div>
 </div>
@@ -42,21 +42,21 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:26px">
     <div style="background:white;padding:22px;border-radius:13px;border:1px solid var(--border)">
         <div style="font-size:11px;color:var(--muted)">Total Pendapatan Terkonfirmasi</div>
-        <h2 style="font-size:22px;color:var(--navy);margin-top:6px">
+        <h2 style="font-size:22px;color:#1F2937;margin-top:6px">
             Rp {{ number_format($totalPendapatan, 0, ',', '.') }}
         </h2>
     </div>
 
     <div style="background:white;padding:22px;border-radius:13px;border:1px solid var(--border)">
         <div style="font-size:11px;color:var(--muted)">Jumlah Transaksi Sukses</div>
-        <h2 style="font-size:22px;color:var(--navy);margin-top:6px">
+        <h2 style="font-size:22px;color:#1F2937;margin-top:6px">
             {{ number_format($totalTransaksi) }} Transaksi
         </h2>
     </div>
 
     <div style="background:white;padding:22px;border-radius:13px;border:1px solid var(--border)">
         <div style="font-size:11px;color:var(--muted)">Total Produk Terjual</div>
-        <h2 style="font-size:22px;color:var(--navy);margin-top:6px">
+        <h2 style="font-size:22px;color:#1F2937;margin-top:6px">
             {{ number_format($totalItemTerjual) }} Item
         </h2>
     </div>
@@ -81,9 +81,9 @@
             </thead>
             <tbody>
                 @foreach($rekapMitra as $index => $m)
-                    <tr style="border-bottom:1px solid #F3F4F2">
+                    <tr style="border-bottom:1px solid #F0ECE2">
                         <td style="padding:12px 10px">{{ $index + 1 }}</td>
-                        <td style="padding:12px 10px;font-weight:600;color:var(--navy)">{{ $m->nama_usaha }}</td>
+                        <td style="padding:12px 10px;font-weight:600;color:#1F2937">{{ $m->nama_usaha }}</td>
                         <td style="padding:12px 10px">{{ $m->kategori ?? '-' }}</td>
                         <td style="padding:12px 10px">{{ $m->asal ?? '-' }}</td>
                         <td style="padding:12px 10px">{{ $m->jumlah_transaksi }} transaksi</td>
@@ -121,7 +121,7 @@
                 </thead>
                 <tbody>
                     @foreach($orders as $o)
-                        <tr style="border-bottom:1px solid #F3F4F2">
+                        <tr style="border-bottom:1px solid #F0ECE2">
                             <td style="padding:12px 10px;font-size:11px;color:var(--muted)">{{ $o->created_at->format('d/m/Y H:i') }}</td>
                             <td style="padding:12px 10px;font-weight:600">#{{ $o->order_id }}</td>
                             <td style="padding:12px 10px">{{ $o->mitra->nama_usaha ?? '-' }}</td>

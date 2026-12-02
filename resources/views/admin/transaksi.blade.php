@@ -27,7 +27,7 @@
     .st-dibayar { background: #E6F4EA; color: #1E6B38; }
     .st-diproses { background: #E8F0FE; color: #1967D2; }
     .st-dikirim { background: #F3E8FD; color: #7627BB; }
-    .st-selesai { background: #E4EDE4; color: #172C45; }
+    .st-selesai { background: #F6EFD2; color: #1F2937; }
     .st-dibatalkan, .st-kedaluwarsa { background: #FCE8E6; color: #C5221F; }
 </style>
 @endpush
@@ -63,7 +63,7 @@
 
     <form method="GET" action="{{ route('admin.transaksi') }}" style="display:flex;gap:8px">
         <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari Order ID..."
-               style="padding:8px 12px;border:1px solid #D8DDD6;border-radius:8px;font-size:12px;font-family:inherit">
+               style="padding:8px 12px;border:1px solid #DDD6C5;border-radius:8px;font-size:12px;font-family:inherit">
         <button type="submit" style="background:var(--navy);color:white;border:none;padding:8px 14px;border-radius:8px;font-size:12px;cursor:pointer">
             Cari
         </button>
@@ -87,13 +87,14 @@
                         <th style="padding:12px 10px">Total</th>
                         <th style="padding:12px 10px">Metode Bayar</th>
                         <th style="padding:12px 10px">Status</th>
+                        <th style="padding:12px 10px">Resi / Lacak</th>
                         <th style="padding:12px 10px">Tanggal</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach($orders as $o)
-                        <tr style="border-bottom:1px solid #F3F4F2">
-                            <td style="padding:13px 10px;font-weight:700;color:var(--navy)">#{{ $o->order_id }}</td>
+                        <tr style="border-bottom:1px solid #F0ECE2">
+                            <td style="padding:13px 10px;font-weight:700;color:#1F2937">#{{ $o->order_id }}</td>
                             <td style="padding:13px 10px">{{ $o->user->name ?? '-' }}</td>
                             <td style="padding:13px 10px"><strong>{{ $o->mitra->nama_usaha ?? '-' }}</strong></td>
                             <td style="padding:13px 10px">{{ $o->items->sum('jumlah') }} pcs</td>
@@ -105,6 +106,15 @@
                                 <span class="st-badge st-{{ $o->status }}">
                                     {{ strtoupper(str_replace('_', ' ', $o->status)) }}
                                 </span>
+                            </td>
+                            <td style="padding:13px 10px;font-size:11px">
+                                @if($o->pengiriman)
+                                    <button type="button" onclick="bukaLacak('{{ $o->order_id }}')" style="border:0;background:var(--green-light);color:var(--green-dark);padding:6px 10px;border-radius:9px;font:600 11px 'Poppins';cursor:pointer">
+                                        <i data-lucide="map-pin"></i> {{ $o->pengiriman->resi }}
+                                    </button>
+                                @else
+                                    <span style="color:var(--muted)">-</span>
+                                @endif
                             </td>
                             <td style="padding:13px 10px;color:var(--muted);font-size:11px">
                                 {{ $o->created_at->format('d M Y, H:i') }}
@@ -118,3 +128,7 @@
 </div>
 
 @endsection
+
+@push('scripts')
+    @include('partials.lacak-modal')
+@endpush

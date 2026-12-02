@@ -31,3 +31,9 @@ Thumbs.db
 # SQLite database files
 *.sqlite
 *.sqlite3
+
+Add-Content .gitignore "`n# Environment files"
+Add-Content .gitignore ".env"
+Add-Content .gitignore ".env.*"
+Add-Content .gitignore "!.env.example"
+Add-Content .gitignore "!.env.testing"

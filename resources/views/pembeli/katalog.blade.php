@@ -12,17 +12,17 @@
 
     <style>
         :root {
-            --navy: #172C45;
-            --navy-dark: #102237;
-            --green: #72977A;
-            --green-dark: #527B5A;
-            --green-light: #E4EDE4;
-            --cream: #F8F6F1;
+            --navy: #800020;
+            --navy-dark: #4A0014;
+            --green: #D4AF37;
+            --green-dark: #8A6D1F;
+            --green-light: #F6EFD2;
+            --cream: #FAF9F6;
             --white: #FFFFFF;
-            --text: #172C45;
-            --muted: #687486;
-            --border: #ECEAE4;
-            --shadow: 0 12px 35px #172c4510;
+            --text: #1F2937;
+            --muted: #6B7280;
+            --border: #EAE6DC;
+            --shadow: 0 12px 35px #5a141410;
         }
 
         * {
@@ -62,7 +62,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 15px #172c450b;
+            box-shadow: 0 2px 15px #5a14140b;
         }
 
         .logo {
@@ -72,7 +72,7 @@
         }
 
         .logo span {
-            color: var(--green);
+            color: var(--green-dark);
         }
 
         .nav-links {
@@ -85,7 +85,7 @@
 
         .nav-links a:hover,
         .nav-links a.active {
-            color: var(--green);
+            color: var(--green-dark);
             font-weight: 600;
         }
 
@@ -112,7 +112,7 @@
 
         .btn-outline {
             background: transparent;
-            color: var(--navy);
+            color: #1F2937;
             border: 1px solid var(--navy);
         }
 
@@ -149,7 +149,7 @@
         }
 
         .hero h1 span {
-            color: var(--green);
+            color: var(--green-dark);
         }
 
         .hero p {
@@ -170,7 +170,7 @@
             min-height: 310px;
             border-radius: 22px;
             background:
-                linear-gradient(140deg, #172C4555, #72977A33),
+                linear-gradient(140deg, #5a141455, #72977A33),
                 url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000')
                 center/cover;
             position: relative;
@@ -183,14 +183,14 @@
             background: white;
             border-radius: 13px;
             padding: 15px 20px;
-            box-shadow: 0 8px 30px #172c451c;
+            box-shadow: 0 8px 30px #5a14141c;
             font-size: 12px;
         }
 
         .floating strong {
             display: block;
             font-size: 15px;
-            color: var(--green);
+            color: var(--green-dark);
         }
 
         /* BENEFITS */
@@ -230,7 +230,7 @@
         .benefit strong {
             display: block;
             font-size: 13px;
-            color: var(--navy);
+            color: #1F2937;
         }
 
         .benefit small {
@@ -300,7 +300,7 @@
             border-radius: 10px;
             outline: none;
             background: var(--cream);
-            color: var(--navy);
+            color: #1F2937;
             font-size: 13px;
             transition: .2s ease;
         }
@@ -318,7 +318,7 @@
         .sort-select:focus {
             border-color: var(--green);
             background: white;
-            box-shadow: 0 0 0 3px rgba(114, 151, 122, .15);
+            box-shadow: 0 0 0 3px rgba(212,175,55, .15);
         }
 
         .category-title {
@@ -341,7 +341,7 @@
             border: 1px solid var(--border);
             border-radius: 30px;
             background: var(--cream);
-            color: var(--navy);
+            color: #1F2937;
             font-size: 12px;
             font-weight: 500;
             cursor: pointer;
@@ -401,7 +401,7 @@
             place-items: center;
             height: 205px;
             overflow: hidden;
-            background: #EFECE6;
+            background: #EAE6DC;
         }
 
         .product-image {
@@ -434,7 +434,7 @@
             left: 12px;
             padding: 5px 11px;
             border-radius: 20px;
-            background: rgba(255, 255, 255, .94);
+            background: rgba(255,255,255, .94);
             color: var(--green-dark);
             font-size: 10px;
             font-weight: 700;
@@ -461,7 +461,7 @@
         .product-name {
             min-height: 44px;
             margin-bottom: 6px;
-            color: var(--navy);
+            color: #1F2937;
             font-size: 15px;
             font-weight: 700;
             line-height: 1.45;
@@ -478,7 +478,7 @@
 
         .product-price {
             margin-bottom: 14px;
-            color: var(--navy);
+            color: #1F2937;
             font-size: 18px;
             font-weight: 800;
         }
@@ -524,7 +524,7 @@
         }
 
         .cart-button:disabled {
-            background: #CBD2D9;
+            background: #D5D8DD;
             cursor: not-allowed;
         }
 
@@ -532,7 +532,7 @@
         .state-message {
             grid-column: 1 / -1;
             padding: 55px 20px;
-            border: 1px dashed #D3D7D0;
+            border: 1px dashed #DDD6C5;
             border-radius: 16px;
             background: white;
             color: var(--muted);
@@ -548,7 +548,7 @@
         .state-message strong {
             display: block;
             margin-bottom: 5px;
-            color: var(--navy);
+            color: #1F2937;
             font-size: 16px;
         }
 
@@ -581,7 +581,7 @@
             border: 1px solid var(--border);
             border-radius: 9px;
             background: white;
-            color: var(--navy);
+            color: #1F2937;
             cursor: pointer;
             font-size: 12px;
             font-weight: 600;
@@ -612,7 +612,7 @@
         }
 
         footer p {
-            color: #B6C0CA;
+            color: #C7CBD1;
             font-size: 11px;
             margin-top: 10px;
         }
@@ -628,7 +628,7 @@
             border-radius: 12px;
             background: var(--navy);
             color: white;
-            box-shadow: 0 12px 30px #172c4530;
+            box-shadow: 0 12px 30px #5a141430;
             font-size: 13px;
             opacity: 0;
             pointer-events: none;
@@ -706,37 +706,20 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/mooya-ui.css">
+    <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script defer src="/js/mooya-ui.js"></script>
 </head>
 
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar">
-        <a href="/" class="logo">MOO<span>YA.</span></a>
-
-        <div class="nav-links">
-            <a href="/">Beranda</a>
-            <a href="/#tentang" class="optional">Tentang</a>
-            <a href="/katalog" class="active">Produk</a>
-
-            @auth
-                <a href="/keranjang" class="btn btn-outline">🛒 Keranjang</a>
-                <a href="{{ route('dashboard.redirect') }}" class="btn">Akun ({{ auth()->user()->name }})</a>
-                <form action="{{ route('logout') }}" method="POST" style="display:inline" onsubmit="sessionStorage.removeItem('mooya_token')">
-                    @csrf
-                    <button type="submit" class="btn btn-outline" style="padding:11px 16px">Logout</button>
-                </form>
-            @else
-                <a href="/keranjang" class="btn btn-outline">🛒 Keranjang</a>
-                <a href="/akses" class="btn">Masuk / Daftar</a>
-            @endauth
-        </div>
-    </nav>
+    @include('partials.pembeli-navbar', ['aktif' => 'produk'])
 
     <!-- HERO -->
     <header class="hero">
         <div>
-            <span class="tag">✦ Temukan Produk Pilihanmu</span>
+            <span class="tag"><i data-lucide="sparkles"></i> Temukan Produk Pilihanmu</span>
 
             <h1>
                 Belanja Produk Lokal,<br>
@@ -771,7 +754,7 @@
     <section class="benefits-wrap">
         <div class="benefits">
             <div class="benefit">
-                <span class="benefit-icon">🛍️</span>
+                <span class="benefit-icon"><i data-lucide="shopping-bag"></i></span>
                 <div>
                     <strong>Produk Pilihan</strong>
                     <small>Beragam produk mitra lokal</small>
@@ -779,7 +762,7 @@
             </div>
 
             <div class="benefit">
-                <span class="benefit-icon">🤝</span>
+                <span class="benefit-icon"><i data-lucide="handshake"></i></span>
                 <div>
                     <strong>Dukung Mitra Lokal</strong>
                     <small>Belanja langsung dari para mitra</small>
@@ -787,7 +770,7 @@
             </div>
 
             <div class="benefit">
-                <span class="benefit-icon">🔒</span>
+                <span class="benefit-icon"><i data-lucide="lock"></i></span>
                 <div>
                     <strong>Transaksi Terintegrasi</strong>
                     <small>Proses aman melalui sistem Mooya</small>
@@ -809,7 +792,7 @@
         <section class="filter-panel">
             <div class="filter-top">
                 <div class="search-box">
-                    <span>🔍</span>
+                    <span><i data-lucide="search"></i></span>
                     <input
                         type="search"
                         id="searchInput"
@@ -842,7 +825,7 @@
 
         <section class="product-grid" id="productList">
             <div class="state-message">
-                <span class="state-icon">⏳</span>
+                <span class="state-icon"><i data-lucide="loader"></i></span>
                 <strong>Memuat produk</strong>
                 Mohon tunggu sebentar...
             </div>
@@ -863,7 +846,7 @@
             <p><a href="/">Beranda</a></p>
             <p><a href="/katalog">Katalog Produk</a></p>
             @auth
-                <p><a href="{{ route('dashboard.redirect') }}">Dashboard Akun</a></p>
+                <p><a href="{{ route('profil') }}">Profil Saya</a></p>
             @else
                 <p><a href="/akses">Masuk / Daftar</a></p>
             @endauth
@@ -896,6 +879,7 @@
         const productList = document.getElementById('productList');
         const categoryList = document.getElementById('categoryList');
         const searchInput = document.getElementById('searchInput');
+        searchInput.value = new URLSearchParams(location.search).get('q') || '';
         const sortSelect = document.getElementById('sortSelect');
         const resultCount = document.getElementById('resultCount');
         const pagination = document.getElementById('pagination');
@@ -1078,7 +1062,7 @@
             if (total === 0) {
                 productList.innerHTML = `
                     <div class="state-message">
-                        <span class="state-icon">🔍</span>
+                        <span class="state-icon"><i data-lucide="search"></i></span>
                         <strong>Produk tidak ditemukan</strong>
                         Coba ubah kata kunci pencarian atau pilih kategori lain.
                     </div>
@@ -1102,7 +1086,7 @@
                             </span>
                             ${imgUrl
                                 ? `<img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(product.nama)}" class="product-image" loading="lazy">`
-                                : `<div class="image-placeholder"><span>📦</span><small>Belum ada foto</small></div>`
+                                : `<div class="image-placeholder"><span><i data-lucide="package"></i></span><small>Belum ada foto</small></div>`
                             }
                         </a>
 
@@ -1111,8 +1095,10 @@
                             <h3 class="product-name">
                                 <a href="${detailUrl}">${escapeHTML(product.nama)}</a>
                             </h3>
-                            <div class="product-partner">🏪 ${escapeHTML(getPartnerName(product))}</div>
-                            <div class="product-price">${formatRupiah(product.harga)}</div>
+                            <div class="product-partner"><i data-lucide="store"></i> ${escapeHTML(getPartnerName(product))}</div>
+                            <div class="product-price">${product.flash
+                            ? `<span style="color:#800020">${formatRupiah(product.harga_efektif)}</span> <s style="font-size:12px;color:#8B8F97;font-weight:500">${formatRupiah(product.harga)}</s> <span class="badge-flash">-${product.flash.diskon_persen}%</span>`
+                            : formatRupiah(product.harga)}</div>
 
                             <div class="product-actions">
                                 <a href="${detailUrl}" class="detail-button">Lihat Detail</a>
@@ -1122,7 +1108,7 @@
                                     title="Tambah ke keranjang"
                                     ${stok <= 0 ? 'disabled' : ''}
                                     onclick="addToCart(${Number(product.id)}, '${escapeHTML(product.nama)}')">
-                                    🛒
+                                    <i data-lucide="shopping-cart"></i>
                                 </button>
                             </div>
                         </div>
@@ -1224,7 +1210,7 @@
                 resultCount.textContent = 'Gagal memuat produk';
                 productList.innerHTML = `
                     <div class="state-message">
-                        <span class="state-icon">⚠️</span>
+                        <span class="state-icon"><i data-lucide="triangle-alert"></i></span>
                         <strong>Gagal memuat katalog</strong>
                         ${escapeHTML(error.message)}
                         <br>
@@ -1247,5 +1233,7 @@
         initCatalog();
     </script>
 
+@include('partials.face-prompt')
+@include('partials.chat-widget')
 </body>
 </html>

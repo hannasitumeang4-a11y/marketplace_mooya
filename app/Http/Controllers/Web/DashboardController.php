@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Models\Produk;
 use App\Models\ProdukFoto;
 use App\Models\StokRiwayat;
+use App\Models\UlasanPlatform;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -56,6 +57,10 @@ class DashboardController extends Controller
             ->whereIn('status', ['dibayar', 'diproses', 'dikirim', 'selesai'])
             ->sum('total');
 
+        $totalKomisi = Order::where('mitra_id', $mitra->id)
+            ->whereIn('status', ['dibayar', 'diproses', 'dikirim', 'selesai'])
+            ->sum('komisi_nominal');
+
         $pesananTerbaru = Order::with(['user', 'items'])
             ->where('mitra_id', $mitra->id)
             ->latest()
@@ -68,6 +73,7 @@ class DashboardController extends Controller
             'pesananMasuk',
             'pesananPerluProses',
             'totalPenjualan',
+            'totalKomisi',
             'pesananTerbaru'
         ));
     }
@@ -93,6 +99,7 @@ class DashboardController extends Controller
         $data = $request->validate([
             'nama'        => 'required|string|max:150',
             'kategori_id' => 'nullable|exists:kategoris,id',
+            'jenis'       => 'nullable|in:barang,jasa',
             'harga'       => 'required|integer|min:100',
             'stok'        => 'required|integer|min:0',
             'deskripsi'   => 'nullable|string',
@@ -109,6 +116,7 @@ class DashboardController extends Controller
                 'slug'         => $slug,
                 'deskripsi'    => $data['deskripsi'] ?? null,
                 'harga'        => $data['harga'],
+                'jenis'        => $data['jenis'] ?? 'barang',
                 'stok'         => $data['stok'],
                 'stok_minimum' => 5,
                 'aktif'        => true,
@@ -148,6 +156,7 @@ class DashboardController extends Controller
         $data = $request->validate([
             'nama'        => 'required|string|max:150',
             'kategori_id' => 'nullable|exists:kategoris,id',
+            'jenis'       => 'nullable|in:barang,jasa',
             'harga'       => 'required|integer|min:100',
             'stok'        => 'required|integer|min:0',
             'deskripsi'   => 'nullable|string',
@@ -162,6 +171,7 @@ class DashboardController extends Controller
             $produk->update([
                 'nama'        => $data['nama'],
                 'kategori_id' => $data['kategori_id'] ?? null,
+                'jenis'       => $data['jenis'] ?? $produk->jenis,
                 'harga'       => $data['harga'],
                 'stok'        => $stokBaru,
                 'deskripsi'   => $data['deskripsi'] ?? null,
@@ -213,7 +223,7 @@ class DashboardController extends Controller
     {
         $mitra = $this->getMitraOrFail($request);
 
-        $query = Order::with(['user', 'items.produk.fotos', 'pembayaran'])
+        $query = Order::with(['user', 'items.produk.fotos', 'pembayaran', 'pengiriman'])
             ->where('mitra_id', $mitra->id)
             ->latest();
 
@@ -239,7 +249,25 @@ class DashboardController extends Controller
             return back()->with('error', 'Status pesanan belum bisa diubah karena pembayaran belum selesai.');
         }
 
+        if ($order->jenis === 'jasa' && $data['status'] === 'dikirim') {
+            return back()->with('error', 'Pesanan jasa tidak dikirim. Setelah dikerjakan, langsung tandai Selesai.');
+        }
+
         $order->update(['status' => $data['status']]);
+
+        // Resi + kurir virtual dibuat otomatis begitu pesanan dikirim.
+        if ($data['status'] === 'dikirim') {
+            try {
+                app(\App\Services\PengirimanService::class)->mulai($order);
+            } catch (\Throwable $e) {
+                report($e);
+
+                // Jangan diam: mitra perlu tahu kalau resi/kurir gagal dibuat (mis. alamat toko kosong atau rute gagal diambil).
+                return back()->with('error', "Pesanan #{$order->order_id} sudah ditandai DIKIRIM, tetapi resi dan kurir gagal dibuat: "
+                    . \Illuminate\Support\Str::limit($e->getMessage(), 160)
+                    . ' Periksa alamat toko di Profil, lalu pembeli bisa menekan Lacak Paket untuk mencoba lagi.');
+            }
+        }
 
         return back()->with('success', "Status pesanan #{$order->order_id} diperbarui menjadi " . strtoupper($data['status']) . ".");
     }
@@ -258,6 +286,9 @@ class DashboardController extends Controller
         $statusSukses = ['dibayar', 'diproses', 'dikirim', 'selesai'];
         $totalTransaksiSukses = Order::whereIn('status', $statusSukses)->count();
         $totalOmzet = Order::whereIn('status', $statusSukses)->sum('total');
+        $totalKomisi = Order::whereIn('status', $statusSukses)->sum('komisi_nominal');
+        $ratingPlatform = round((float) UlasanPlatform::avg('rating'), 1);
+        $jumlahUlasanPlatform = UlasanPlatform::count();
 
         $mitraMenunggu = Mitra::with('user')
             ->where('status_verifikasi', 'menunggu')
@@ -277,6 +308,9 @@ class DashboardController extends Controller
             'totalPembeli',
             'totalTransaksiSukses',
             'totalOmzet',
+            'totalKomisi',
+            'ratingPlatform',
+            'jumlahUlasanPlatform',
             'mitraMenunggu',
             'transaksiTerbaru'
         ));
@@ -362,7 +396,7 @@ class DashboardController extends Controller
 
     public function transaksi(Request $request)
     {
-        $query = Order::with(['user', 'mitra', 'items', 'pembayaran'])->latest();
+        $query = Order::with(['user', 'mitra', 'items', 'pembayaran', 'pengiriman'])->latest();
 
         if ($request->filled('status') && $request->status !== 'semua') {
             $query->where('status', $request->status);

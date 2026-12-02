@@ -6,6 +6,8 @@ use App\Models\Keranjang;
 use App\Models\KeuanganMitra;
 use App\Models\Order;
 use App\Models\Pembayaran;
+use App\Models\FlashSale;
+use App\Models\Pengaturan;
 use App\Models\Produk;
 use App\Models\User;
 use Illuminate\Support\Carbon;
@@ -63,6 +65,7 @@ class PesananService
 
             $produks = Produk::tampil()
                 ->whereIn($tabel . '.id', $keranjang->items->pluck('produk_id'))
+                ->with('flashSaleAktif')
                 ->lockForUpdate()
                 ->get()
                 ->keyBy('id');
@@ -84,13 +87,19 @@ class PesananService
                     continue;
                 }
 
-                $total += $p->harga * $item->jumlah;
+                // Harga flash sale berlaku bila sedang berjalan dan kuota promo masih cukup untuk jumlah ini.
+                $flash = $p->flashSaleAktif;
+                $pakaiFlash = $flash && $flash->sisa >= $item->jumlah;
+                $harga = $pakaiFlash ? (int) $flash->harga_promo : (int) $p->harga;
+
+                $total += $harga * $item->jumlah;
 
                 $baris[] = [
                     'produk_id' => $p->id,
                     'nama_produk' => $p->nama,
-                    'harga' => $p->harga,
-                    'jumlah' => $item->jumlah
+                    'harga' => $harga,
+                    'jumlah' => $item->jumlah,
+                    'flash_sale_id' => $pakaiFlash ? $flash->id : null,
                 ];
             }
 
@@ -104,13 +113,17 @@ class PesananService
                 ]);
             }
 
+            // Jasa murni: tidak ada pengiriman, jadi tidak perlu alamat (alamat profil hanya sebagai keterangan).
+            $semuaJasa = $produks->isNotEmpty() && $produks->every(fn ($x) => $x->jenis === 'jasa');
+
             $order = Order::create([
                 'order_id' => $this->kodeBaru(),
+                'jenis' => $semuaJasa ? 'jasa' : 'barang',
                 'user_id' => $user->id,
                 'mitra_id' => $produks->first()->mitra_id,
                 'total' => $total,
                 'status' => self::MENUNGGU,
-                'alamat_pengiriman' => $data['alamat_pengiriman'],
+                'alamat_pengiriman' => $semuaJasa ? ($user->alamat ?: '-') : $data['alamat_pengiriman'],
                 'catatan' => $data['catatan'] ?? null,
                 'expired_at' => now()->addMinutes(
                     (int) config('midtrans.expiry_menit')
@@ -337,6 +350,13 @@ class PesananService
             }
         }
 
+        // Kuota flash sale terpakai ketika pembayaran berhasil (sama seperti stok).
+        foreach ($order->items as $item) {
+            if ($item->flash_sale_id) {
+                FlashSale::whereKey($item->flash_sale_id)->increment('terjual', $item->jumlah);
+            }
+        }
+
         $catatan = $order->catatan;
 
         if ($peringatan) {
@@ -351,10 +371,17 @@ class PesananService
             );
         }
 
+        // Komisi platform: dipotong dari mitra, tarif dari menu admin (tabel pengaturans).
+        $persen = (float) Pengaturan::ambil('komisi_persen', config('komisi.persen'));
+        $komisi = (int) round($order->total * $persen / 100);
+
         $order->update([
             'status' => self::DIBAYAR,
             'dibayar_at' => now(),
-            'catatan' => $catatan
+            'catatan' => $catatan,
+            'komisi_persen' => $persen,
+            'komisi_nominal' => $komisi,
+            'bersih_mitra' => (int) $order->total - $komisi,
         ]);
 
         // FirstOrCreate mencegah pemasukan tercatat dua kali.
@@ -370,6 +397,19 @@ class PesananService
                 'tanggal' => now()->toDateString()
             ]
         );
+
+        // Komisi tercatat sebagai pengeluaran mitra, sehingga saldo bersih mitra otomatis benar.
+        if ($komisi > 0) {
+            KeuanganMitra::firstOrCreate(
+                ['order_id' => $order->id, 'tipe' => 'pengeluaran'],
+                [
+                    'mitra_id' => $order->mitra_id,
+                    'jumlah' => $komisi,
+                    'keterangan' => "Komisi platform {$persen}% pesanan {$order->order_id}",
+                    'tanggal' => now()->toDateString(),
+                ]
+            );
+        }
     }
 
     // ------------------------------------------------------------------
@@ -427,6 +467,21 @@ class PesananService
         }
 
         return $order->refresh();
+    }
+
+    /**
+     * Mode simulasi (kunci Midtrans belum diisi): pembayaran dianggap berhasil lewat JALUR YANG SAMA
+     * dengan notifikasi Midtrans, sehingga stok berkurang, pemasukan & komisi tercatat.
+     */
+    public function bayarSimulasi(Order $order): Order
+    {
+        return $this->terapkanStatusMidtrans([
+            'order_id' => $order->order_id,
+            'gross_amount' => (string) $order->total,
+            'transaction_status' => 'settlement',
+            'payment_type' => 'simulasi_lokal',
+            'transaction_id' => 'SIM-' . $order->order_id,
+        ]);
     }
 
     /**

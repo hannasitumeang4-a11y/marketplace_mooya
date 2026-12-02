@@ -27,7 +27,7 @@
     }
 
     .btn-primary { background: var(--navy); color: white; }
-    .btn-primary:hover { background: #244163; }
+    .btn-primary:hover { background: #5C0016; }
     .btn-green { background: var(--green); color: white; }
     .btn-outline { background: white; border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: #FCE8E6; color: #C5221F; }
@@ -44,7 +44,7 @@
     }
     td {
         padding: 14px 10px;
-        border-bottom: 1px solid #F3F4F2;
+        border-bottom: 1px solid #F0ECE2;
         vertical-align: middle;
     }
 
@@ -53,7 +53,7 @@
         height: 52px;
         border-radius: 9px;
         object-fit: cover;
-        background: #F1F3F0;
+        background: #F0ECE2;
         border: 1px solid var(--border);
     }
 
@@ -64,7 +64,7 @@
         font-weight: 600;
     }
     .badge-active { background: #E6F4EA; color: #1E6B38; }
-    .badge-inactive { background: #F1F3F4; color: #5F6368; }
+    .badge-inactive { background: #F0ECE2; color: #5F6368; }
     .badge-low { background: #FEF7E0; color: #B06000; }
 
     /* Modal */
@@ -72,7 +72,7 @@
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(23, 44, 69, 0.55);
+        background: rgba(31,41,55, 0.55);
         z-index: 999;
         align-items: center;
         justify-content: center;
@@ -110,7 +110,7 @@
     .form-control {
         width: 100%;
         padding: 10px 12px;
-        border: 1px solid #D8DDD6;
+        border: 1px solid #DDD6C5;
         border-radius: 8px;
         font-size: 12px;
         font-family: inherit;
@@ -136,17 +136,17 @@
     </div>
 
     <button type="button" class="btn btn-primary" onclick="openModal('modalTambah')">
-        <i class="fa-solid fa-plus"></i> Tambah Produk Baru
+        <i data-lucide="plus"></i> Tambah Produk Baru
     </button>
 </div>
 
 <div class="card">
     @if($produks->isEmpty())
         <div style="text-align:center;padding:45px 20px;color:var(--muted)">
-            <i class="fa-solid fa-box-open" style="font-size:36px;margin-bottom:12px;color:#BDC5CE"></i>
+            <i data-lucide="package-open" style="font-size:36px;margin-bottom:12px;color:#C7CBD1"></i>
             <p style="font-size:13px;margin-bottom:14px">Belum ada produk di tokomu.</p>
             <button type="button" class="btn btn-green" onclick="openModal('modalTambah')">
-                <i class="fa-solid fa-plus"></i> Tambah Produk Pertama
+                <i data-lucide="plus"></i> Tambah Produk Pertama
             </button>
         </div>
     @else
@@ -170,12 +170,12 @@
                                     @if($produk->foto_utama_url)
                                         <img src="{{ $produk->foto_utama_url }}" alt="{{ $produk->nama }}" class="prod-thumb">
                                     @else
-                                        <div class="prod-thumb" style="display:grid;place-items:center;color:#9AA3AE">
-                                            <i class="fa-solid fa-image"></i>
+                                        <div class="prod-thumb" style="display:grid;place-items:center;color:#A0A5AE">
+                                            <i data-lucide="image"></i>
                                         </div>
                                     @endif
                                     <div>
-                                        <div style="font-weight:600;color:var(--navy)">{{ $produk->nama }}</div>
+                                        <div style="font-weight:600;color:#1F2937">{{ $produk->nama }}</div>
                                         <div style="font-size:10px;color:var(--muted)">
                                             {{ Str::limit($produk->deskripsi, 45) ?: 'Tanpa deskripsi' }}
                                         </div>
@@ -202,7 +202,7 @@
                                     <button type="button"
                                             class="btn btn-outline btn-sm"
                                             onclick='openEditModal(@json($produk))'>
-                                        <i class="fa-solid fa-pen"></i> Edit
+                                        <i data-lucide="pencil"></i> Edit
                                     </button>
 
                                     <form action="{{ route('mitra.produk.destroy', $produk->id) }}"
@@ -211,7 +211,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-danger btn-sm">
-                                            <i class="fa-solid fa-trash"></i>
+                                            <i data-lucide="trash-2"></i>
                                         </button>
                                     </form>
                                 </div>
@@ -246,6 +246,14 @@
                     @foreach($kategoris as $kat)
                         <option value="{{ $kat->id }}">{{ $kat->nama }}</option>
                     @endforeach
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Jenis</label>
+                <select name="jenis" class="form-control">
+                    <option value="barang">Barang (dikirim kurir)</option>
+                    <option value="jasa">Jasa / layanan (tanpa pengiriman)</option>
                 </select>
             </div>
 
@@ -305,6 +313,14 @@
                 </select>
             </div>
 
+            <div class="form-group">
+                <label>Jenis</label>
+                <select name="jenis" id="edit_jenis" class="form-control">
+                    <option value="barang">Barang (dikirim kurir)</option>
+                    <option value="jasa">Jasa / layanan (tanpa pengiriman)</option>
+                </select>
+            </div>
+
             <div class="grid-2">
                 <div class="form-group">
                     <label>Harga (Rp) *</label>
@@ -360,6 +376,7 @@
 
         document.getElementById('edit_nama').value = produk.nama;
         document.getElementById('edit_kategori_id').value = produk.kategori_id ?? '';
+        document.getElementById('edit_jenis').value = produk.jenis ?? 'barang';
         document.getElementById('edit_harga').value = produk.harga;
         document.getElementById('edit_stok').value = produk.stok;
         document.getElementById('edit_aktif').value = produk.aktif ? '1' : '0';

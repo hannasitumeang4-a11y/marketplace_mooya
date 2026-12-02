@@ -22,7 +22,7 @@ class KatalogController extends Controller
         $r->validate(['sort' => 'nullable|in:terbaru,termurah,termahal,rating', 'per_page' => 'nullable|integer|min:1|max:50']);
 
         $q = Produk::tampil()
-            ->with(['mitra:id,nama_usaha,kategori', 'kategori:id,nama', 'fotos'])
+            ->with(['mitra:id,nama_usaha,kategori', 'kategori:id,nama', 'fotos', 'flashSaleAktif'])
             ->withAvg('ulasans as rating_rata', 'rating')
             ->withCount(['ulasans', 'wishlists'])
             ->when($r->q, fn ($x, $v) => $x->where(fn ($w) => $w->where('nama', 'like', "%$v%")->orWhere('deskripsi', 'like', "%$v%")))
@@ -46,7 +46,7 @@ class KatalogController extends Controller
     {
         abort_unless($produk->aktif && $produk->mitra->status_verifikasi === 'terverifikasi', 404);
 
-        $produk->load(['mitra:id,nama_usaha,kategori,kontak,logo', 'kategori:id,nama', 'fotos'])
+        $produk->load(['mitra:id,nama_usaha,kategori,kontak,logo', 'kategori:id,nama', 'fotos', 'flashSaleAktif'])
             ->loadAvg('ulasans as rating_rata', 'rating')
             ->loadCount(['ulasans', 'wishlists']);
 

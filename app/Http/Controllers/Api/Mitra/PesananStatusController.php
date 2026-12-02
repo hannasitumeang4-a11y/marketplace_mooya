@@ -4,10 +4,11 @@ namespace App\Http\Controllers\Api\Mitra;
 
 use App\Http\Controllers\Concerns\MitraSaatIni;
 use App\Http\Controllers\Controller;
+use App\Services\PengirimanService;
 use App\Services\PesananService;
 use Illuminate\Http\Request;
 
-/** Mitra memproses pesanan miliknya: dibayar -> diproses -> dikirim. (Daftar pesanan: Mitra\PesananController milik Holi.) */
+/** Mitra memproses pesanan miliknya: dibayar -> diproses -> dikirim (resi + kurir virtual dibuat otomatis). */
 class PesananStatusController extends Controller
 {
     use MitraSaatIni;
@@ -17,7 +18,7 @@ class PesananStatusController extends Controller
         PesananService::DIPROSES => PesananService::DIKIRIM,
     ];
 
-    public function ubah(Request $r, int $id)
+    public function ubah(Request $r, int $id, PengirimanService $pengiriman)
     {
         $d = $r->validate(['status' => 'required|in:diproses,dikirim']);
         $order = $this->mitra($r)->orders()->findOrFail($id);   // hanya pesanan toko sendiri
@@ -30,6 +31,14 @@ class PesananStatusController extends Controller
 
         $order->update(['status' => $d['status']]);
 
-        return $order->load('items');
+        if ($d['status'] === PesananService::DIKIRIM) {
+            try {
+                $pengiriman->mulai($order);
+            } catch (\Throwable $e) {
+                report($e); // pelacakan akan membuat resi saat pertama kali dibuka
+            }
+        }
+
+        return $order->load(['items', 'pengiriman']);
     }
 }

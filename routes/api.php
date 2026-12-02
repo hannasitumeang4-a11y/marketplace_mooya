@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\KatalogController;
 use App\Http\Controllers\Api\Mitra;
+use App\Http\Controllers\Api\PelacakanController;
 use App\Http\Controllers\Api\Pembeli;
 use App\Http\Middleware\ForceJson;
 use App\Http\Middleware\RoleMiddleware;
@@ -21,8 +22,10 @@ Route::middleware(ForceJson::class)->group(function () {
     /* ---------- Publik ---------- */
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+    Route::post('/login/otp', [AuthController::class, 'loginOtp'])->middleware('throttle:10,1');
 
     Route::get('/kategori', [KatalogController::class, 'kategori']);
+    Route::get('/flash-sale', [\App\Http\Controllers\Api\FlashSaleController::class, 'index']);
     Route::get('/produk', [KatalogController::class, 'produkIndex']);
     Route::get('/produk/{produk:slug}', [KatalogController::class, 'produkShow']);
     Route::get('/produk/{produk:slug}/ulasan', [KatalogController::class, 'ulasanProduk']);
@@ -36,8 +39,25 @@ Route::middleware(ForceJson::class)->group(function () {
         Route::post('/profil', [AuthController::class, 'updateProfil']); // POST agar bisa upload avatar
         Route::put('/password', [AuthController::class, 'gantiPassword']);
 
+        // Pelacakan paket (pembeli: miliknya, mitra: tokonya, admin: semua)
+        Route::get('/pelacakan/{orderId}', [PelacakanController::class, 'show'])->middleware('throttle:120,1');
+
+        // Chat pembeli <-> mitra
+        Route::prefix('chat')->middleware('throttle:240,1')->group(function () {
+            $c = \App\Http\Controllers\Api\ChatController::class;
+            Route::get('/', [$c, 'index']);
+            Route::get('/belum-dibaca', [$c, 'belumDibaca']);
+            Route::post('/mulai', [$c, 'mulai']);
+            Route::get('/{id}/pesan', [$c, 'pesan'])->whereNumber('id');
+            Route::post('/{id}/pesan', [$c, 'kirim'])->whereNumber('id');
+            Route::get('/{id}/pesanan', [$c, 'pesanan'])->whereNumber('id');
+        });
+
         /* ---------- Pembeli ---------- */
         Route::middleware(RoleMiddleware::class . ':pembeli')->group(function () {
+            // "Beli Sekarang": satu produk langsung jadi pesanan (tanpa mengubah isi keranjang)
+            Route::post('/checkout/langsung', [Pembeli\CheckoutController::class, 'langsung'])->middleware('throttle:30,1');
+
             Route::get('/wishlist', [Pembeli\WishlistController::class, 'index']);
             Route::post('/wishlist/{produk}', [Pembeli\WishlistController::class, 'toggle']);
             Route::get('/wishlist/{produk}/cek', [Pembeli\WishlistController::class, 'cek']);

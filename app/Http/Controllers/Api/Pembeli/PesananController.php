@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Api\Pembeli;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\Ulasan;
 use App\Services\MidtransService;
 use App\Services\PesananService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /** Riwayat & status pesanan milik pembeli yang login (pesanan orang lain = 404). */
@@ -17,21 +19,66 @@ class PesananController extends Controller
         return Order::where('user_id', $r->user()->id)->where('order_id', $orderId)->firstOrFail();
     }
 
+    /**
+     * Sinkron otomatis ke Midtrans untuk pesanan yang masih menunggu pembayaran.
+     * Webhook Midtrans tidak bisa menjangkau 127.0.0.1, jadi tanpa ini pembeli harus menekan "Cek Status" manual.
+     * Dibatasi 1x per 8 detik per pesanan. Gagal/belum ada transaksi di Midtrans = diabaikan.
+     * Mengembalikan true bila sinkron dicoba (model perlu di-refresh).
+     */
+    private function sinkronOtomatis(Order $order, PesananService $svc): bool
+    {
+        if ($order->status !== PesananService::MENUNGGU || empty(config('midtrans.server_key'))) {
+            return false;
+        }
+        if (! Cache::add('sinkron-midtrans:' . $order->id, 1, 8)) {
+            return false;
+        }
+
+        try {
+            $svc->sinkronStatus($order);
+        } catch (\Throwable $e) {
+            return false;
+        }
+
+        return true;
+    }
+
     public function index(Request $r, PesananService $svc)
     {
         $r->validate(['status' => 'nullable|in:menunggu_pembayaran,dibayar,diproses,dikirim,selesai,dibatalkan,kedaluwarsa']);
         $svc->kedaluwarsakan();
 
-        return Order::where('user_id', $r->user()->id)
-            ->with(['items', 'mitra:id,nama_usaha', 'pembayaran'])
+        $halaman = Order::where('user_id', $r->user()->id)
+            ->with(['items', 'mitra:id,nama_usaha', 'pembayaran', 'pengiriman:id,order_id,resi,kurir_nama'])
             ->when($r->status, fn ($q, $v) => $q->where('status', $v))
             ->latest()->paginate(10);
+
+        // Perbarui status pesanan yang masih menunggu (maks. 5 per halaman agar cepat)
+        $dicek = 0;
+        $halaman->getCollection()->each(function ($o) use ($svc, &$dicek) {
+            if ($dicek < 5 && $this->sinkronOtomatis($o, $svc)) {
+                $o->refresh();
+                $dicek++;
+            }
+        });
+
+        // Tandai item yang sudah diulas, supaya tombol "Beri Ulasan" tidak muncul dua kali.
+        $diulas = Ulasan::where('user_id', $r->user()->id)->pluck('produk_id')->all();
+        $halaman->getCollection()->each(fn ($o) => $o->items->each(
+            fn ($i) => $i->setAttribute('sudah_diulas', in_array($i->produk_id, $diulas))
+        ));
+
+        return $halaman;
     }
 
     public function show(Request $r, string $orderId, PesananService $svc)
     {
         $svc->kedaluwarsakan();
-        $order = $this->milik($r, $orderId)->load(['items', 'mitra:id,nama_usaha,kontak', 'pembayaran']);
+        $order = $this->milik($r, $orderId);
+        if ($this->sinkronOtomatis($order, $svc)) {
+            $order->refresh();
+        }
+        $order->load(['items', 'mitra:id,nama_usaha,kontak', 'pembayaran', 'pengiriman:id,order_id,resi,kurir_nama']);
 
         $bisaBayar = $order->status === PesananService::MENUNGGU
             && $order->expired_at && $order->expired_at->isFuture()
@@ -54,42 +101,15 @@ class PesananController extends Controller
         $serverKey = config('midtrans.server_key');
         $clientKey = config('midtrans.client_key');
 
-        // Jika Midtrans belum dikonfigurasi di .env, jalankan simulasi pembayaran otomatis
+        // Midtrans belum dikonfigurasi: simulasi lewat jalur yang sama dengan pembayaran sungguhan
         if (empty($serverKey) || empty($clientKey)) {
-            $statusEnum = 'berhasil';
-            $colInfo = DB::selectOne("SHOW COLUMNS FROM pembayarans WHERE Field = 'status'");
-            if ($colInfo && isset($colInfo->Type) && preg_match("/^enum\((.*)\)$/i", $colInfo->Type, $matches)) {
-                $allowed = array_map(fn ($v) => trim($v, " '\""), explode(',', $matches[1]));
-                foreach (['berhasil', 'settlement', 'lunas', 'paid', 'sukses', 'capture'] as $candidate) {
-                    if (in_array($candidate, $allowed, true)) {
-                        $statusEnum = $candidate;
-                        break;
-                    }
-                }
-            }
-
-            DB::transaction(function () use ($order, $statusEnum) {
-                $order->update([
-                    'status' => PesananService::DIBAYAR,
-                    'dibayar_at' => now(),
-                ]);
-
-                $order->pembayarans()->updateOrCreate(
-                    ['order_id' => $order->id],
-                    [
-                        'transaction_id' => 'SIM-' . $order->order_id,
-                        'metode' => 'simulasi_lokal',
-                        'status' => $statusEnum,
-                        'waktu_bayar' => now(),
-                    ]
-                );
-            });
+            $order = $svc->bayarSimulasi($order);
 
             return response()->json([
                 'simulated' => true,
                 'message' => 'Pembayaran simulasi berhasil! Pesanan sudah dibayar.',
                 'order_id' => $order->order_id,
-                'status' => $order->fresh()->status,
+                'status' => $order->status,
             ]);
         }
 

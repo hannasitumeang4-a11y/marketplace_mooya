@@ -10,13 +10,13 @@
 
     <style>
         :root {
-            --navy: #172C45;
-            --green: #72977A;
-            --cream: #F8F6F1;
+            --navy: #800020;
+            --green: #D4AF37;
+            --cream: #FAF9F6;
             --white: #FFFFFF;
-            --text: #26364A;
-            --muted: #8993A0;
-            --border: #EAECE8;
+            --text: #374151;
+            --muted: #8B8F97;
+            --border: #EAE6DC;
         }
 
         * {
@@ -53,18 +53,18 @@
             margin-bottom: 9px;
         }
 
-        .brand span { color: #8DB496; }
+        .brand span { color: #EAD98C; }
 
         .brand-sub {
             font-size: 10px;
-            color: #AEBBC7;
+            color: #C7CBD1;
             padding: 0 13px;
             margin-bottom: 38px;
         }
 
         .menu-label {
             font-size: 10px;
-            color: #8D9CAD;
+            color: #A0A5AE;
             padding: 0 13px;
             margin-bottom: 13px;
             letter-spacing: 1.5px;
@@ -78,7 +78,7 @@
             padding: 13px;
             font-size: 12px;
             font-family: inherit;
-            color: #D4DCE5;
+            color: #DDD6C5;
             background: transparent;
             border: none;
             border-radius: 9px;
@@ -91,12 +91,12 @@
         .menu a:hover,
         .menu a.active,
         .menu button.menu-btn:hover {
-            background: #30465D;
+            background: #4A0014;
             color: white;
         }
 
         .menu a.active {
-            border-left: 3px solid #8DB496;
+            border-left: 3px solid #EAD98C;
         }
 
         .menu i {
@@ -106,7 +106,7 @@
 
         .sidebar-bottom {
             margin-top: auto;
-            border-top: 1px solid #405267;
+            border-top: 1px solid #5C0016;
             padding-top: 18px;
         }
 
@@ -149,8 +149,8 @@
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: #E4EDE4;
-            color: var(--green);
+            background: #F6EFD2;
+            color: var(--green-dark);
             display: grid;
             place-items: center;
             font-weight: 700;
@@ -174,7 +174,7 @@
         .alert-success {
             background: #E6F4EA;
             color: #1E6B38;
-            border: 1px solid #B7E1C4;
+            border: 1px solid #EFE3A8;
         }
 
         .alert-error {
@@ -202,7 +202,7 @@
             background: none;
             border: none;
             font-size: 21px;
-            color: var(--navy);
+            color: #1F2937;
             cursor: pointer;
         }
 
@@ -233,6 +233,9 @@
     </style>
 
     @stack('styles')
+    <link rel="stylesheet" href="/css/mooya-ui.css">
+    <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script defer src="/js/mooya-ui.js"></script>
 </head>
 
 <body>
@@ -247,32 +250,62 @@
     <nav class="menu">
         <a href="{{ route('mitra.dashboard') }}"
            class="{{ request()->routeIs('mitra.dashboard') ? 'active' : '' }}">
-            <i class="fa-solid fa-chart-pie"></i>
+            <i data-lucide="layout-dashboard"></i>
             Dashboard
         </a>
 
         <a href="{{ route('mitra.produk') }}"
            class="{{ request()->routeIs('mitra.produk') ? 'active' : '' }}">
-            <i class="fa-solid fa-box"></i>
+            <i data-lucide="package"></i>
             Produk Saya
         </a>
 
         <a href="{{ route('mitra.pesanan') }}"
            class="{{ request()->routeIs('mitra.pesanan') ? 'active' : '' }}">
-            <i class="fa-solid fa-cart-shopping"></i>
+            <i data-lucide="shopping-cart"></i>
             Pesanan Masuk
         </a>
+        <a href="{{ route('mitra.chat') }}"
+           class="{{ request()->routeIs('mitra.chat*') ? 'active' : '' }}">
+            <i data-lucide="message-circle"></i>
+            Chat Pembeli
+        </a>
+
+        <a href="{{ route('mitra.laporan') }}"
+           class="{{ request()->routeIs('mitra.laporan*') ? 'active' : '' }}">
+            <i data-lucide="chart-column"></i>
+            Laporan &amp; Grafik
+        </a>
+
+        <a href="{{ route('mitra.flash-sale') }}"
+           class="{{ request()->routeIs('mitra.flash-sale*') ? 'active' : '' }}">
+            <i data-lucide="zap"></i>
+            Flash Sale
+        </a>
+
+    <a href="{{ route('mitra.ulasan') }}"
+           class="{{ request()->routeIs('mitra.ulasan*') ? 'active' : '' }}">
+            <i data-lucide="star"></i>
+            Ulasan Produk
+        </a>
+
+        <a href="{{ route('profil') }}"
+           class="{{ request()->routeIs('profil*') ? 'active' : '' }}">
+            <i data-lucide="user-round"></i>
+            Profil Toko
+        </a>
+
     </nav>
 
     <div class="sidebar-bottom menu">
         <a href="{{ route('home') }}">
-            <i class="fa-solid fa-house"></i>
+            <i data-lucide="house"></i>
             Kembali ke Website
         </a>
         <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button type="submit" class="menu-btn">
-                <i class="fa-solid fa-right-from-bracket"></i>
+                <i data-lucide="log-out"></i>
                 Keluar
             </button>
         </form>
@@ -286,7 +319,7 @@
 
         <div style="display:flex;align-items:center;gap:15px">
             <button class="mobile-toggle" onclick="toggleSidebar()">
-                <i class="fa-solid fa-bars"></i>
+                <i data-lucide="menu"></i>
             </button>
 
             <div>
@@ -297,31 +330,31 @@
             </div>
         </div>
 
-        <div class="profile">
+        <a href="{{ route('profil') }}" class="profile" style="text-decoration:none;color:inherit">
             <div style="text-align:right">
                 <strong>{{ auth()->user()?->mitra?->nama_usaha ?? auth()->user()?->name ?? 'Mitra Mooya' }}</strong>
-                <div style="font-size:10px;color:#72977A">
+                <div style="font-size:10px;color:#D4AF37">
                     {{ ucfirst(auth()->user()?->mitra?->status_verifikasi ?? 'Mitra') }}
                 </div>
             </div>
             <div class="avatar">
                 {{ strtoupper(substr(auth()->user()?->mitra?->nama_usaha ?? auth()->user()?->name ?? 'M', 0, 1)) }}
             </div>
-        </div>
+        </a>
 
     </header>
 
     <section class="content">
         @if(session('success'))
             <div class="alert alert-success">
-                <i class="fa-solid fa-circle-check"></i>
+                <i data-lucide="circle-check"></i>
                 <span>{{ session('success') }}</span>
             </div>
         @endif
 
         @if(session('error'))
             <div class="alert alert-error">
-                <i class="fa-solid fa-circle-exclamation"></i>
+                <i data-lucide="circle-alert"></i>
                 <span>{{ session('error') }}</span>
             </div>
         @endif

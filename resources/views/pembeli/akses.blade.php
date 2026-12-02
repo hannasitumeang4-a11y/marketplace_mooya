@@ -3,590 +3,224 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Mooya - Masuk & Daftar</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #F8F6F1;
-            color: #172C45;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        a { text-decoration: none; color: inherit; }
-
-        .navbar {
-            height: 82px;
-            padding: 0 8%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #fff;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 15px #172c450b;
-        }
-
-        .logo {
-            font-size: 27px;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-
-        .logo span { color: #72977A; }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            font-size: 13px;
-            font-weight: 500;
-        }
-
-        .nav-links a:hover { color: #72977A; }
-
-        .btn {
-            display: inline-block;
-            padding: 13px 25px;
-            border-radius: 9px;
-            background: #172C45;
-            color: white;
-            font-size: 13px;
-            font-weight: 600;
-            transition: .3s;
-            border: none;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        .btn:hover {
-            background: #72977A;
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: #172C45;
-            border: 1px solid #172C45;
-        }
-
-        .btn-outline:hover { color: white; }
-
-        .auth-container {
-            flex: 1;
-            padding: 55px 8%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .auth-box {
-            width: 100%;
-            max-width: 1040px;
-            background: white;
-            border-radius: 24px;
-            overflow: hidden;
-            display: grid;
-            grid-template-columns: .95fr 1.05fr;
-            box-shadow: 0 18px 45px #172c4512;
-            border: 1px solid #ECEAE4;
-        }
-
-        .auth-visual {
-            padding: 50px 44px;
-            background:
-                linear-gradient(155deg, rgba(23, 44, 69, .88), rgba(45, 76, 68, .82)),
-                url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000')
-                center/cover;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-        }
-
-        .visual-tag {
-            display: inline-block;
-            align-self: flex-start;
-            background: rgba(255, 255, 255, .14);
-            backdrop-filter: blur(8px);
-            color: #E4EDE4;
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .visual-content {
-            margin: 40px 0;
-        }
-
-        .visual-content h1 {
-            font-size: 34px;
-            line-height: 1.28;
-            font-weight: 800;
-            margin-bottom: 16px;
-        }
-
-        .visual-content h1 span {
-            color: #9CC3A4;
-        }
-
-        .visual-content p {
-            font-size: 13px;
-            line-height: 1.9;
-            color: #DCE3EA;
-        }
-
-        .visual-card {
-            background: rgba(255, 255, 255, .12);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, .18);
-            border-radius: 14px;
-            padding: 16px 20px;
-            font-size: 12px;
-            color: #EEF3EF;
-        }
-
-        .visual-card strong {
-            display: block;
-            font-size: 14px;
-            color: white;
-            margin-bottom: 2px;
-        }
-
-        .auth-form-side {
-            padding: 46px 48px;
-        }
-
-        .form-head {
-            margin-bottom: 22px;
-        }
-
-        .form-head h2 {
-            font-size: 24px;
-            font-weight: 800;
-            margin-bottom: 4px;
-        }
-
-        .form-head p {
-            font-size: 12px;
-            color: #78818D;
-        }
-
-        .tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            background: #F8F6F1;
-            padding: 5px;
-            border-radius: 11px;
-            margin-bottom: 24px;
-            border: 1px solid #ECEAE4;
-        }
-
-        .tab-btn {
-            padding: 11px;
-            border: none;
-            background: transparent;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 600;
-            color: #687486;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: .25s;
-        }
-
-        .tab-btn.active {
-            background: #172C45;
-            color: white;
-            box-shadow: 0 4px 12px #172c4522;
-        }
-
-        .alert {
-            padding: 12px 15px;
-            border-radius: 10px;
-            font-size: 12px;
-            margin-bottom: 18px;
-            line-height: 1.7;
-        }
-
-        .alert-error {
-            background: #FEE2E2;
-            color: #991B1B;
-            border: 1px solid #FCA5A5;
-        }
-
-        .alert-success {
-            background: #E4EDE4;
-            color: #527B5A;
-            border: 1px solid #B9C7BC;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #172C45;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #E2E5E0;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 13px;
-            background: #F8F6F1;
-            color: #172C45;
-            outline: none;
-            transition: .2s;
-        }
-
-        .form-control:focus {
-            border-color: #72977A;
-            background: white;
-            box-shadow: 0 0 0 3px rgba(114, 151, 122, .14);
-        }
-
-        .role-selector {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .role-option {
-            border: 1.5px solid #E2E5E0;
-            border-radius: 11px;
-            padding: 12px 14px;
-            text-align: center;
-            cursor: pointer;
-            transition: .2s;
-            background: #F8F6F1;
-        }
-
-        .role-option input { display: none; }
-
-        .role-option.selected {
-            border-color: #72977A;
-            background: #E4EDE4;
-        }
-
-        .role-option strong {
-            display: block;
-            font-size: 13px;
-            color: #172C45;
-        }
-
-        .role-option span {
-            font-size: 11px;
-            color: #687486;
-        }
-
-        .mitra-fields {
-            background: #F8F6F1;
-            padding: 16px;
-            border-radius: 12px;
-            border: 1px dashed #B9C7BC;
-            margin-bottom: 16px;
-            display: none;
-        }
-
-        .mitra-fields.show { display: block; }
-
-        .mitra-fields-title {
-            font-size: 12px;
-            font-weight: 700;
-            color: #527B5A;
-            margin-bottom: 12px;
-        }
-
-        .btn-full {
-            width: 100%;
-            text-align: center;
-            margin-top: 8px;
-            padding: 14px;
-        }
-
-        .hidden { display: none; }
-
-        footer {
-            background: #102237;
-            color: white;
-            padding: 40px 8%;
-            display: flex;
-            justify-content: space-between;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        footer p {
-            color: #B6C0CA;
-            font-size: 11px;
-            margin-top: 10px;
-        }
-
-        @media(max-width: 900px) {
-            .navbar { padding: 0 5%; }
-            .nav-links { gap: 12px; }
-            .nav-links .optional { display: none; }
-            .auth-container { padding: 35px 5%; }
-            .auth-box { grid-template-columns: 1fr; }
-            .auth-visual { padding: 36px 28px; }
-            .visual-content { margin: 24px 0; }
-            .visual-content h1 { font-size: 28px; }
-            .auth-form-side { padding: 32px 24px; }
-        }
-
-        @media(max-width: 480px) {
-            .navbar { height: 70px; }
-            .logo { font-size: 22px; }
-            .nav-links { font-size: 11px; }
-            .role-selector { grid-template-columns: 1fr; }
-        }
-    </style>
+    <link rel="stylesheet" href="/css/mooya-auth.css">
+    <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script defer src="/js/mooya-ui.js"></script>
 </head>
-
 <body>
-
-<nav class="navbar">
+<nav class="nav">
     <a href="/" class="logo">MOO<span>YA.</span></a>
-
-    <div class="nav-links">
-        <a href="/">Beranda</a>
-        <a href="/#tentang" class="optional">Tentang</a>
-        <a href="/#peran" class="optional">Untuk Siapa?</a>
-        <a href="/katalog" class="optional">Produk</a>
-        <a href="/" class="btn btn-outline">← Kembali</a>
-    </div>
+    <a href="/" class="back"><i data-lucide="arrow-left"></i> Beranda</a>
 </nav>
 
-<main class="auth-container">
-    <div class="auth-box">
-        <div class="auth-visual">
-            <span class="visual-tag">✦ Marketplace Produk Lokal</span>
-
-            <div class="visual-content">
-                <h1>
-                    Temukan Lokal,<br>
-                    Dukung <span>Karya Lokal.</span>
-                </h1>
-                <p>
-                    Masuk atau buat akun baru untuk mulai menjelajahi produk
-                    pilihan dan terhubung dalam ekosistem Mooya.
-                </p>
-            </div>
-
-            <div class="visual-card">
-                <strong>Satu Pintu Akses</strong>
-                Cukup satu halaman untuk masuk ke akunmu secara otomatis.
+<main class="wrap">
+    <div class="box">
+        <div class="visual">
+            <span class="pill"><i data-lucide="sparkles"></i> Marketplace Produk Lokal</span>
+            <div>
+                <h1>Temukan Lokal,<br>Dukung <span>Karya Lokal.</span></h1>
+                <p>Masuk dengan email atau no. HP, akun Google, atau cukup pindai wajah untuk pembeli.</p>
+                <div class="vcards">
+                    <div class="vcard"><div class="i"><i data-lucide="mail-check"></i></div><div><b>Daftar dengan aman</b>Kode OTP dikirim ke emailmu</div></div>
+                    <div class="vcard"><div class="i"><i data-lucide="scan-face"></i></div><div><b>Masuk dengan wajah</b>Tanpa password, tanpa kode</div></div>
+                    <div class="vcard"><div class="i"><i data-lucide="map-pin"></i></div><div><b>Lacak kurir langsung</b>Pantau paket di peta</div></div>
+                </div>
             </div>
         </div>
 
-        <div class="auth-form-side">
-            <div class="form-head">
-                <h2 id="formTitle">Selamat Datang Kembali</h2>
-                <p id="formSubtitle">Silakan masuk menggunakan email dan password akunmu.</p>
+        <div class="side">
+            <div class="head">
+                <h2 id="judul">Selamat Datang Kembali</h2>
+                <p id="sub">Masuk dengan email atau no. HP dan password.</p>
+            </div>
+
+            <div class="tabs">
+                <button type="button" id="tabLogin" class="tab on" onclick="ganti('login')">Masuk</button>
+                <button type="button" id="tabReg" class="tab" onclick="ganti('register')">Daftar Akun</button>
             </div>
 
             @if ($errors->any())
-                <div class="alert alert-error">
-                    @foreach ($errors->all() as $error)
-                        <div>• {{ $error }}</div>
-                    @endforeach
-                </div>
+                <div class="alert err">@foreach ($errors->all() as $e)<div>• {{ $e }}</div>@endforeach</div>
             @endif
+            @if (session('success'))<div class="alert ok">{{ session('success') }}</div>@endif
 
-            @if (session('success'))
-                <div class="alert alert-success">
-                    {{ session('success') }}
-                </div>
-            @endif
-
-            <div class="tabs">
-                <button type="button" id="tabLogin" class="tab-btn active" onclick="switchTab('login')">Masuk</button>
-                <button type="button" id="tabRegister" class="tab-btn" onclick="switchTab('register')">Daftar Akun</button>
-            </div>
-
-            <!-- FORM LOGIN -->
+            {{-- LOGIN --}}
             <form id="formLogin" action="{{ route('web.login') }}" method="POST">
                 @csrf
-                <div class="form-group">
-                    <label for="login_email">Email</label>
-                    <input type="email" id="login_email" name="email" class="form-control" value="{{ old('email') }}" placeholder="contoh@email.com" required>
+                <div class="fg"><label for="le">Email atau No. HP</label>
+                    <div class="inp"><i data-lucide="user"></i><input class="fc" type="text" id="le" name="identifier" value="{{ old('identifier') }}" placeholder="nama@email.com atau 08xxxxxxxxxx" required autocomplete="username"></div>
                 </div>
-
-                <div class="form-group">
-                    <label for="login_password">Password</label>
-                    <input type="password" id="login_password" name="password" class="form-control" placeholder="Masukkan password" required>
+                <div class="fg"><label for="lp">Password</label>
+                    <div class="inp"><i data-lucide="lock"></i><input class="fc" type="password" id="lp" name="password" placeholder="Masukkan password" required autocomplete="current-password">
+                        <button type="button" class="eye" onclick="lihat('lp',this)" aria-label="Tampilkan password"><i data-lucide="eye" style="position:static;transform:none"></i></button></div>
                 </div>
+                <button type="submit" class="btn">Masuk <i data-lucide="arrow-right"></i></button>
 
-                <button type="submit" class="btn btn-full">Masuk Sekarang →</button>
+                <div class="divider">atau</div>
+                <a href="{{ route('google.redirect') }}" class="btn ghost" style="text-decoration:none;margin-bottom:10px">
+                    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    Masuk dengan Google
+                </a>
+                <button type="button" id="btnWajah" class="btn ghost"><i data-lucide="scan-face"></i> Masuk dengan Wajah</button>
+                <p class="mute center" style="margin-top:8px">Khusus pembeli yang sudah mengaktifkan verifikasi wajah.</p>
             </form>
 
-            <!-- FORM REGISTRASI -->
-            <form id="formRegister" action="{{ route('web.register') }}" method="POST" class="hidden">
+            {{-- PANEL KAMERA (login wajah) --}}
+            <div id="panelWajah" class="hide">
+                <div class="cam scan" id="cam"><video id="video" playsinline muted></video></div>
+                <div class="camstat" id="camStat">Menyiapkan kamera…</div>
+                <button type="button" id="btnBatalWajah" class="btn ghost" style="margin-top:14px">Kembali ke Password</button>
+            </div>
+
+            {{-- REGISTRASI --}}
+            <form id="formRegister" action="{{ route('web.register') }}" method="POST" enctype="multipart/form-data" class="hide">
                 @csrf
-                <div class="form-group">
-                    <label>Pilih Jenis Akun</label>
-                    <div class="role-selector">
-                        <label class="role-option selected" id="optPembeli" onclick="selectRole('pembeli')">
-                            <input type="radio" name="role" value="pembeli" {{ old('role', 'pembeli') === 'pembeli' ? 'checked' : '' }}>
-                            <strong>🛒 Belanja</strong>
-                            <span>Jelajahi & beli produk</span>
-                        </label>
-                        <label class="role-option" id="optMitra" onclick="selectRole('mitra')">
-                            <input type="radio" name="role" value="mitra" {{ old('role') === 'mitra' ? 'checked' : '' }}>
-                            <strong>🏪 Buka Toko</strong>
-                            <span>Pasarkan produk lokalmu</span>
-                        </label>
+                <div class="fg"><label>Jenis Akun</label>
+                    <div class="roles">
+                        <label class="role sel" id="optPembeli" onclick="peran('pembeli')"><input type="radio" name="role" value="pembeli" {{ old('role','pembeli')==='pembeli'?'checked':'' }}><strong><i data-lucide="shopping-bag"></i> Belanja</strong><span>Jelajahi & beli produk</span></label>
+                        <label class="role" id="optMitra" onclick="peran('mitra')"><input type="radio" name="role" value="mitra" {{ old('role')==='mitra'?'checked':'' }}><strong><i data-lucide="store"></i> Buka Toko</strong><span>Pasarkan produk lokalmu</span></label>
                     </div>
                 </div>
+                <div class="fg"><label for="rn">Nama Lengkap</label><div class="inp"><i data-lucide="user"></i><input class="fc" id="rn" name="name" value="{{ old('name') }}" placeholder="Nama lengkap" required></div></div>
+                <div class="fg"><label for="re">Email Aktif</label><div class="inp"><i data-lucide="mail"></i><input class="fc" type="email" id="re" name="email" value="{{ old('email') }}" placeholder="Wajib email asli, kode OTP dikirim ke sini" required></div></div>
+                <div class="fg"><label for="rt">No. Telepon / WhatsApp (opsional, bisa dipakai untuk masuk)</label><div class="inp"><i data-lucide="phone"></i><input class="fc" id="rt" name="telepon" value="{{ old('telepon') }}" placeholder="08xxxxxxxxxx"></div></div>
+                <div class="fg"><label for="ra"><span id="lblAlamat">Alamat</span> (opsional, bisa diisi nanti di profil)</label><textarea class="fc" id="ra" name="alamat" rows="2" placeholder="Jalan, nomor, kelurahan, kecamatan, kota">{{ old('alamat') }}</textarea></div>
+                <div class="fg"><label for="rf"><span id="lblFoto">Foto Profil</span> (opsional, maks. 2 MB)</label><input class="fc" type="file" id="rf" name="foto" accept="image/*"></div>
 
-                <div class="form-group">
-                    <label for="reg_name">Nama Lengkap</label>
-                    <input type="text" id="reg_name" name="name" class="form-control" value="{{ old('name') }}" placeholder="Masukkan nama lengkap" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="reg_email">Email</label>
-                    <input type="email" id="reg_email" name="email" class="form-control" value="{{ old('email') }}" placeholder="contoh@email.com" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="reg_telepon">Nomor Telepon / WhatsApp (Opsional)</label>
-                    <input type="text" id="reg_telepon" name="telepon" class="form-control" value="{{ old('telepon') }}" placeholder="08xxxxxxxxxx">
-                </div>
-
-                <div id="mitraFields" class="mitra-fields">
-                    <div class="mitra-fields-title">Informasi Toko / Usaha</div>
-
-                    <div class="form-group">
-                        <label for="nama_usaha">Nama Usaha</label>
-                        <input type="text" id="nama_usaha" name="nama_usaha" class="form-control" value="{{ old('nama_usaha') }}" placeholder="Contoh: Kopi Nusantara">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="kategori">Kategori Usaha</label>
-                        <input type="text" id="kategori" name="kategori" class="form-control" value="{{ old('kategori') }}" placeholder="Contoh: Makanan & Minuman, Kerajinan">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="asal">Asal Usaha</label>
-                        <select id="asal" name="asal" class="form-control">
-                            <option value="kelas_sendiri" {{ old('asal') === 'kelas_sendiri' ? 'selected' : '' }}>Kelas Sendiri</option>
-                            <option value="kelas_lain" {{ old('asal') === 'kelas_lain' ? 'selected' : '' }}>Kelas Lain</option>
+                <div id="mitraFields" class="mitra">
+                    <h4>Informasi Toko / Usaha</h4>
+                    <div class="fg"><label>Nama Usaha</label><input class="fc" name="nama_usaha" value="{{ old('nama_usaha') }}" placeholder="Contoh: Kopi Nusantara"></div>
+                    <div class="fg"><label>Kategori Usaha</label>
+                        @php $kategoriUsaha = ['Makanan & Minuman','Fashion & Aksesoris','Kerajinan Tangan','Kecantikan & Perawatan','Kesehatan & Herbal','Elektronik & Gadget','Rumah & Dekorasi','Pertanian & Hasil Bumi','Mainan & Hobi','Buku & Alat Tulis','Jasa & Layanan','Lainnya']; @endphp
+                        <select class="fc" name="kategori" id="kategoriUsaha" onchange="kategoriLain()">
+                            <option value="">-- Pilih kategori --</option>
+                            @foreach ($kategoriUsaha as $k)<option value="{{ $k }}" {{ old('kategori') === $k ? 'selected' : '' }}>{{ $k }}</option>@endforeach
                         </select>
-                    </div>
-
-                    <div class="form-group" style="margin-bottom:0">
-                        <label for="kontak">Kontak Usaha (WA / IG)</label>
-                        <input type="text" id="kontak" name="kontak" class="form-control" value="{{ old('kontak') }}" placeholder="08xxxxxxxxxx / @akunusaha">
-                    </div>
+                        <input class="fc hide" style="margin-top:10px" name="kategori_lain" id="kategoriLain" value="{{ old('kategori_lain') }}" placeholder="Tuliskan kategori usahamu"></div>
+                    <div class="fg"><label>Asal Usaha</label><select class="fc" name="asal"><option value="kelas_sendiri" {{ old('asal')==='kelas_sendiri'?'selected':'' }}>Kelas Sendiri</option><option value="kelas_lain" {{ old('asal')==='kelas_lain'?'selected':'' }}>Kelas Lain</option></select></div>
+                    <div class="fg" style="margin:0"><label>Kontak Usaha (WA / IG)</label><input class="fc" name="kontak" value="{{ old('kontak') }}" placeholder="08xxxxxxxxxx / @akunusaha"></div>
                 </div>
 
-                <div class="form-group">
-                    <label for="reg_password">Password (minimal 8 karakter)</label>
-                    <input type="password" id="reg_password" name="password" class="form-control" placeholder="Buat password" required>
+                <div class="fg"><label for="rp">Password</label>
+                    <div class="inp"><i data-lucide="lock"></i><input class="fc" type="password" id="rp" name="password" placeholder="Buat password yang kuat" required autocomplete="new-password">
+                        <button type="button" class="eye" onclick="lihat('rp',this)" aria-label="Tampilkan password"><i data-lucide="eye" style="position:static;transform:none"></i></button></div>
+                    <div class="meter"><i id="meterBar"></i></div>
+                    <ul class="rules" id="rules">
+                        <li data-r="len"><i data-lucide="circle"></i> Min. 10 karakter</li>
+                        <li data-r="up"><i data-lucide="circle"></i> Huruf besar</li>
+                        <li data-r="low"><i data-lucide="circle"></i> Huruf kecil</li>
+                        <li data-r="num"><i data-lucide="circle"></i> Angka</li>
+                        <li data-r="sym"><i data-lucide="circle"></i> Simbol (! @ # $)</li>
+                        <li data-r="rep"><i data-lucide="circle"></i> Tanpa 3 huruf sama berurutan</li>
+                    </ul>
                 </div>
-
-                <div class="form-group">
-                    <label for="reg_password_confirmation">Konfirmasi Password</label>
-                    <input type="password" id="reg_password_confirmation" name="password_confirmation" class="form-control" placeholder="Ulangi password" required>
-                </div>
-
-                <button type="submit" class="btn btn-full">Gabung Mooya Sekarang →</button>
+                <div class="fg"><label for="rc">Konfirmasi Password</label><div class="inp"><i data-lucide="lock-keyhole"></i><input class="fc" type="password" id="rc" name="password_confirmation" placeholder="Ulangi password" required autocomplete="new-password"></div></div>
+                <button type="submit" class="btn">Daftar & Verifikasi Email <i data-lucide="arrow-right"></i></button>
             </form>
         </div>
     </div>
 </main>
 
-<footer>
-    <div>
-        <div class="logo">MOO<span>YA.</span></div>
-        <p>Marketplace lokal untuk semua.</p>
-    </div>
+<footer><div>© 2026 Mooya Marketplace</div><div>Marketplace lokal untuk semua.</div></footer>
 
-    <div>
-        <strong>Jelajahi</strong>
-        <p><a href="/">Beranda</a></p>
-        <p><a href="/katalog">Katalog Produk</a></p>
-        <p><a href="/akses">Masuk / Daftar</a></p>
-    </div>
-
-    <div>
-        <strong>Mooya Marketplace</strong>
-        <p>© 2026 Mooya. All rights reserved.</p>
-    </div>
-</footer>
-
+<script src="/js/mooya-face.js"></script>
 <script>
-    function switchTab(tab) {
-        const formLogin = document.getElementById('formLogin');
-        const formRegister = document.getElementById('formRegister');
-        const tabLogin = document.getElementById('tabLogin');
-        const tabRegister = document.getElementById('tabRegister');
-        const formTitle = document.getElementById('formTitle');
-        const formSubtitle = document.getElementById('formSubtitle');
+    const $ = (i) => document.getElementById(i);
+    const csrf = document.querySelector('meta[name="csrf-token"]').content;
 
-        if (tab === 'register') {
-            formLogin.classList.add('hidden');
-            formRegister.classList.remove('hidden');
-            tabRegister.classList.add('active');
-            tabLogin.classList.remove('active');
-            formTitle.textContent = 'Buat Akun Baru';
-            formSubtitle.textContent = 'Lengkapi data di bawah ini untuk bergabung di Mooya.';
-        } else {
-            formRegister.classList.add('hidden');
-            formLogin.classList.remove('hidden');
-            tabLogin.classList.add('active');
-            tabRegister.classList.remove('active');
-            formTitle.textContent = 'Selamat Datang Kembali';
-            formSubtitle.textContent = 'Silakan masuk menggunakan email dan password akunmu.';
-        }
+    function ganti(t) {
+        const reg = t === 'register';
+        $('formLogin').classList.toggle('hide', reg);
+        $('formRegister').classList.toggle('hide', !reg);
+        $('panelWajah').classList.add('hide');
+        $('tabLogin').classList.toggle('on', !reg);
+        $('tabReg').classList.toggle('on', reg);
+        $('judul').textContent = reg ? 'Buat Akun Baru' : 'Selamat Datang Kembali';
+        $('sub').textContent = reg ? 'Gunakan email asli: kami mengirim kode verifikasi ke sana.' : 'Masuk dengan email atau no. HP dan password.';
+        stopWajah();
     }
 
-    function selectRole(role) {
-        const optPembeli = document.getElementById('optPembeli');
-        const optMitra = document.getElementById('optMitra');
-        const mitraFields = document.getElementById('mitraFields');
-
-        if (role === 'mitra') {
-            optMitra.classList.add('selected');
-            optPembeli.classList.remove('selected');
-            optMitra.querySelector('input').checked = true;
-            mitraFields.classList.add('show');
-        } else {
-            optPembeli.classList.add('selected');
-            optMitra.classList.remove('selected');
-            optPembeli.querySelector('input').checked = true;
-            mitraFields.classList.remove('show');
-        }
+    function kategoriLain() {
+        const lain = $('kategoriUsaha').value === 'Lainnya';
+        $('kategoriLain').classList.toggle('hide', !lain);
+        $('kategoriLain').required = lain;
     }
+
+    function peran(r) {
+        const m = r === 'mitra';
+        $('optMitra').classList.toggle('sel', m); $('optPembeli').classList.toggle('sel', !m);
+        (m ? $('optMitra') : $('optPembeli')).querySelector('input').checked = true;
+        $('mitraFields').classList.toggle('show', m);
+        $('lblAlamat').textContent = m ? 'Alamat Toko' : 'Alamat';
+        $('lblFoto').textContent = m ? 'Logo / Foto Toko' : 'Foto Profil';
+        $('kategoriUsaha').required = m;
+        kategoriLain();
+    }
+
+    function lihat(id, btn) {
+        const i = $(id); i.type = i.type === 'password' ? 'text' : 'password';
+        btn.innerHTML = '<i data-lucide="' + (i.type === 'password' ? 'eye' : 'eye-off') + '" style="position:static;transform:none"></i>';
+        lucide.createIcons();
+    }
+
+    // ---- Kekuatan password (sama dengan aturan server) ----
+    const aturan = {
+        len: (p) => p.length >= 10, up: (p) => /[A-Z]/.test(p), low: (p) => /[a-z]/.test(p),
+        num: (p) => /\d/.test(p), sym: (p) => /[^A-Za-z0-9]/.test(p), rep: (p) => p.length > 0 && !/(.)\1{2,}/u.test(p)
+    };
+    $('rp').addEventListener('input', function () {
+        let lolos = 0;
+        document.querySelectorAll('#rules li').forEach((li) => {
+            const ok = aturan[li.dataset.r](this.value);
+            li.classList.toggle('ok', ok); if (ok) lolos++;
+            li.querySelector('svg, i').outerHTML = '<i data-lucide="' + (ok ? 'circle-check' : 'circle') + '"></i>';
+        });
+        lucide.createIcons();
+        const bar = $('meterBar'); bar.style.width = (lolos / 6 * 100) + '%';
+        bar.style.background = lolos <= 2 ? '#991B1B' : lolos <= 4 ? '#E6A23C' : lolos === 5 ? '#8CB36A' : '#D4AF37';
+    });
+
+    // ---- Login dengan wajah ----
+    let sedangPindai = false;
+    function statWajah(t, err) { const s = $('camStat'); s.textContent = t; s.classList.toggle('err', !!err); }
+    function stopWajah() { sedangPindai = false; if (window.MooyaFace) MooyaFace.matikan($('video')); }
+
+    $('btnBatalWajah').addEventListener('click', () => { stopWajah(); $('panelWajah').classList.add('hide'); $('formLogin').classList.remove('hide'); });
+
+    $('btnWajah').addEventListener('click', async () => {
+        const identifier = $('le').value.trim();
+        if (!identifier) { $('le').focus(); $('le').reportValidity(); return; }
+
+        $('formLogin').classList.add('hide'); $('panelWajah').classList.remove('hide');
+        sedangPindai = true;
+        try {
+            statWajah('Memuat pemindai wajah…');
+            await MooyaFace.siapkan();
+            await MooyaFace.nyalakan($('video'));
+            const descriptor = await MooyaFace.pindaiDenganKedip($('video'), statWajah);
+            statWajah('Memverifikasi…');
+            const res = await fetch(@json(route('wajah.masuk')), {
+                method: 'POST', credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+                body: JSON.stringify({ identifier, descriptor })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.ok) { statWajah('Berhasil! Mengalihkan…'); location.href = data.redirect; return; }
+            statWajah(data.message || 'Wajah tidak dikenali.', true);
+        } catch (e) {
+            statWajah(e.message || 'Terjadi kesalahan.', true);
+        } finally {
+            if (!document.querySelector('#camStat').textContent.startsWith('Berhasil')) MooyaFace.matikan($('video'));
+        }
+    });
 
     @if (old('name') || old('role'))
-        switchTab('register');
-        selectRole(@json(old('role', 'pembeli')));
+        ganti('register'); peran(@json(old('role', 'pembeli')));
     @endif
 </script>
-
 </body>
 </html>
