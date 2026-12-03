@@ -37,3 +37,5 @@ Add-Content .gitignore ".env"
 Add-Content .gitignore ".env.*"
 Add-Content .gitignore "!.env.example"
 Add-Content .gitignore "!.env.testing"
+.env.*
+!.env.example
