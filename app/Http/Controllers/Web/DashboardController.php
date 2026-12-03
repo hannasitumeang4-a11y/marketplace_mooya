@@ -89,12 +89,23 @@ class DashboardController extends Controller
 
         $kategoris = Kategori::orderBy('nama')->get();
 
-        return view('mitra.produk', compact('mitra', 'produks', 'kategoris'));
+        // Tambah produk hanya untuk mitra yang sudah diverifikasi admin
+        $bolehTambah = $mitra->status_verifikasi === 'terverifikasi';
+
+        return view('mitra.produk', compact('mitra', 'produks', 'kategoris', 'bolehTambah'));
     }
 
     public function produkStore(Request $request)
     {
         $mitra = $this->getMitraOrFail($request);
+
+        if ($mitra->status_verifikasi !== 'terverifikasi') {
+            $alasan = $mitra->status_verifikasi === 'ditolak'
+                ? 'Pendaftaran tokomu ditolak admin.'
+                : 'Tokomu masih menunggu verifikasi admin.';
+
+            return back()->withInput()->with('error', $alasan . ' Kamu bisa menambah produk setelah toko terverifikasi.');
+        }
 
         $data = $request->validate([
             'nama'        => 'required|string|max:150',
@@ -176,6 +187,8 @@ class DashboardController extends Controller
                 'stok'        => $stokBaru,
                 'deskripsi'   => $data['deskripsi'] ?? null,
                 'aktif'       => $request->has('aktif') ? (bool) $request->aktif : $produk->aktif,
+                // pilihan mitra sendiri: bukan lagi "nonaktif otomatis"
+                'nonaktif_otomatis' => $request->has('aktif') ? false : $produk->nonaktif_otomatis,
             ]);
 
             if ($stokLama !== $stokBaru) {
@@ -353,7 +366,12 @@ class DashboardController extends Controller
             'verified_at'        => $data['status_verifikasi'] === 'terverifikasi' ? now() : null,
         ]);
 
-        return back()->with('success', "Status verifikasi {$mitra->nama_usaha} diubah menjadi " . strtoupper($data['status_verifikasi']) . ".");
+        // Produk ikut menyesuaikan: tidak terverifikasi = semua produk nonaktif, terverifikasi = produk otomatis pulih
+        app(\App\Services\AkunMitraService::class)->sinkron($mitra);
+
+        $catatan = $data['status_verifikasi'] === 'terverifikasi' ? '' : ' Semua produknya otomatis dinonaktifkan.';
+
+        return back()->with('success', "Status verifikasi {$mitra->nama_usaha} diubah menjadi " . strtoupper($data['status_verifikasi']) . "." . $catatan);
     }
 
     public function adminProduk(Request $request)
@@ -378,7 +396,7 @@ class DashboardController extends Controller
     public function adminProdukToggle(int $id)
     {
         $produk = Produk::findOrFail($id);
-        $produk->update(['aktif' => ! $produk->aktif]);
+        $produk->update(['aktif' => ! $produk->aktif, 'nonaktif_otomatis' => false]);
 
         return back()->with('success', "Status produk '{$produk->nama}' berhasil diperbarui.");
     }

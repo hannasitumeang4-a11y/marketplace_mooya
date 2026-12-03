@@ -41,6 +41,12 @@ class ProdukController extends Controller
     {
         $mitra = $this->mitra($r);
 
+        abort_unless(
+            $mitra->status_verifikasi === 'terverifikasi',
+            403,
+            'Toko belum diverifikasi admin. Produk baru bisa ditambahkan setelah toko terverifikasi.'
+        );
+
         $d = $r->validate([
             'nama' => 'required|string|max:150',
             'kategori_id' => 'nullable|exists:kategoris,id',
@@ -90,6 +96,10 @@ class ProdukController extends Controller
             'stok_minimum' => 'nullable|integer|min:0',
             'aktif' => 'sometimes|boolean',
         ]);
+
+        if (array_key_exists('aktif', $d)) {
+            $d['nonaktif_otomatis'] = false; // pilihan mitra sendiri
+        }
 
         $produk->update($d);
 

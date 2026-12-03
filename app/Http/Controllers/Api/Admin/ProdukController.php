@@ -20,7 +20,7 @@ class ProdukController extends Controller
 
     public function toggleAktif(Produk $produk)
     {
-        $produk->update(['aktif' => ! $produk->aktif]);
+        $produk->update(['aktif' => ! $produk->aktif, 'nonaktif_otomatis' => false]);
 
         return $produk;
     }

@@ -7,14 +7,15 @@ use Illuminate\Support\Facades\Storage;
 
 class Produk extends Model
 {
-    protected $fillable = ['mitra_id', 'kategori_id', 'nama', 'slug', 'jenis', 'deskripsi', 'harga', 'stok', 'stok_minimum', 'aktif'];
-    protected $casts = ['aktif' => 'boolean', 'harga' => 'integer', 'stok' => 'integer'];
+    protected $fillable = ['mitra_id', 'kategori_id', 'nama', 'slug', 'jenis', 'deskripsi', 'harga', 'stok', 'stok_minimum', 'aktif', 'nonaktif_otomatis'];
+    protected $casts = ['aktif' => 'boolean', 'nonaktif_otomatis' => 'boolean', 'harga' => 'integer', 'stok' => 'integer'];
     protected $appends = ['foto_utama_url', 'harga_efektif', 'flash'];
 
-    /** Produk yang boleh tampil ke pembeli: aktif + mitra terverifikasi. */
+    /** Produk yang boleh tampil ke pembeli: aktif + mitra terverifikasi + akun pemilik mitra aktif. */
     public function scopeTampil($q)
     {
-        return $q->where('aktif', true)->whereHas('mitra', fn ($m) => $m->terverifikasi());
+        return $q->where('aktif', true)->whereHas('mitra', fn ($m) => $m->terverifikasi()
+            ->whereHas('user', fn ($u) => $u->where('is_active', true)));
     }
 
     public function getFotoUtamaUrlAttribute(): ?string

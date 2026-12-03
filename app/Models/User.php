@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 
@@ -26,6 +27,33 @@ class User extends Authenticatable
             'is_active' => 'boolean',
             'wajah_descriptor' => 'encrypted:array',
         ];
+    }
+
+    /**
+     * Saat is_active berubah (dari halaman web, API, maupun cara lain):
+     * - dinonaktifkan: produk mitra ikut nonaktif, sesi dan token login dicabut (langsung keluar)
+     * - diaktifkan lagi: produk yang tadi dinonaktifkan otomatis menyala kembali
+     */
+    protected static function booted(): void
+    {
+        static::updated(function (User $user) {
+            if (! $user->wasChanged('is_active')) {
+                return;
+            }
+
+            if ($user->mitra) {
+                app(\App\Services\AkunMitraService::class)->sinkron($user->mitra);
+            }
+
+            if (! $user->is_active && auth()->id() !== $user->id) {
+                try {
+                    $user->tokens()->delete();
+                    DB::table('sessions')->where('user_id', $user->id)->delete();
+                } catch (\Throwable $e) {
+                    report($e);
+                }
+            }
+        });
     }
 
     public function getAvatarUrlAttribute(): ?string
